@@ -4,9 +4,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { loadCatalog } from './assets/catalog.js';
-import { readAssetsRef, resolveAssetsRoot } from './assets/root.js';
+import { readAssetsRef, readAssetsRepository, resolveAssetsRoot } from './assets/root.js';
 import type { CommandContext, CommandOptions, RunCommand } from './commands/types.js';
 import { SheetError } from './errors.js';
+import { TOOL_NAME, TOOL_REPOSITORY, type GeneratorInfo } from './metadata.js';
 import { Reporter } from './report.js';
 
 const USAGE = `Usage: dbd-sheet <command> [files...] [options]
@@ -16,6 +17,7 @@ Commands:
   addons  <allowlist.yaml...>   power add-on sheets
   items   <allowlist.yaml...>   item / item add-on sheets
   builds  <builds.yaml...>      build sheets
+  inspect <sheet.png...>        print the data embedded in sheets (JSON)
   version                       print tool version and dbd-assets ref
 
 Options:
@@ -37,6 +39,12 @@ Environment:
 `;
 
 const COMMANDS = ['perks', 'addons', 'items', 'builds'] as const;
+
+/** Git commit the image was built from (BSG_REVISION), or null outside a release build. */
+function toolRevision(): string | null {
+  const env = process.env.BSG_REVISION?.trim().toLowerCase() ?? '';
+  return /^[0-9a-f]{7,64}$/.test(env) ? env : null;
+}
 
 function packageVersion(): string {
   // Docker images set BSG_VERSION from the release tag; package.json is only the source-checkout version.
@@ -102,6 +110,11 @@ async function main(argv: string[]): Promise<number> {
     process.stdout.write(`balancing-sheet-generator ${version}\ndbd-assets ${ref ?? 'unknown'}\n`);
     return 0;
   }
+  if (cmd === 'inspect') {
+    // Reads only the given PNGs: no assets needed.
+    const { inspect } = await import('./commands/inspect.js');
+    return inspect(rest, USAGE);
+  }
   if (!(COMMANDS as readonly string[]).includes(cmd)) {
     throw new SheetError(`Unknown command "${cmd}".\n\n${USAGE}`);
   }
@@ -114,13 +127,15 @@ async function main(argv: string[]): Promise<number> {
     throw new SheetError(`--columns is not supported by "${cmd}" (perks and addons only).`);
   }
   const assetsRoot = resolveAssetsRoot();
-  const reporter = new Reporter(
-    { tool: 'balancing-sheet-generator', version, assetsRef: readAssetsRef(assetsRoot), command: cmd },
-    false,
-  );
+  const assetsRef = readAssetsRef(assetsRoot);
+  const reporter = new Reporter({ tool: TOOL_NAME, version, assetsRef, command: cmd }, false);
+  const generator: GeneratorInfo = {
+    tool: { name: TOOL_NAME, version, repository: TOOL_REPOSITORY, revision: toolRevision() },
+    assets: { repository: readAssetsRepository(assetsRoot), ref: assetsRef },
+  };
   // Make the reporter reachable from the error handler so --json still gets a summary.
   if (opts.json) failureReporter = reporter;
-  const ctx: CommandContext = { catalog: loadCatalog(assetsRoot), assetsRoot, reporter };
+  const ctx: CommandContext = { catalog: loadCatalog(assetsRoot), assetsRoot, reporter, generator };
   const { run } = (await import(`./commands/${cmd}.js`)) as { run: RunCommand };
   await run(opts, ctx);
   if (opts.json) reporter.emitJson();

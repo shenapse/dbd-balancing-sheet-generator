@@ -1,5 +1,55 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`golden regression > addons-alias-killer > metadata 1`] = `
+{
+  "The-Cannibal-killer-addons.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "alias test",
+    "content": {
+      "addons": [
+        {
+          "name": "Chainsaw File",
+          "rarity": "Common",
+          "slug": "the-cannibal/chainsaw-file",
+        },
+        {
+          "name": "Spark Plug",
+          "rarity": "Common",
+          "slug": "the-cannibal/spark-plug",
+        },
+        {
+          "name": "Speed Limiter",
+          "rarity": "Common",
+          "slug": "the-cannibal/speed-limiter",
+        },
+        {
+          "name": "Vegetable Oil",
+          "rarity": "Common",
+          "slug": "the-cannibal/vegetable-oil",
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Cannibal",
+      "slug": "the-cannibal",
+    },
+    "kind": "killer-addons",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+}
+`;
+
 exports[`golden regression > addons-alias-killer 1`] = `
 {
   "assetsRef": null,
@@ -16,6 +66,81 @@ exports[`golden regression > addons-alias-killer 1`] = `
   "tool": "balancing-sheet-generator",
   "version": "test",
   "warnings": [],
+}
+`;
+
+exports[`golden regression > addons-blight > metadata 1`] = `
+{
+  "The-Blight-killer-addons-icons.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBD Arena - 1v4 Quartet Rank v1.1",
+    "content": {
+      "addons": [
+        {
+          "name": "Blighted Rat",
+          "rarity": "Uncommon",
+          "slug": "the-blight/blighted-rat",
+        },
+        {
+          "name": "Blighted Crow",
+          "rarity": "Rare",
+          "slug": "the-blight/blighted-crow",
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": true,
+    "killer": {
+      "name": "The Blight",
+      "slug": "the-blight",
+    },
+    "kind": "killer-addons",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+  "The-Blight-killer-addons.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBD Arena - 1v4 Quartet Rank v1.1",
+    "content": {
+      "addons": [
+        {
+          "name": "Blighted Rat",
+          "rarity": "Uncommon",
+          "slug": "the-blight/blighted-rat",
+        },
+        {
+          "name": "Blighted Crow",
+          "rarity": "Rare",
+          "slug": "the-blight/blighted-crow",
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Blight",
+      "slug": "the-blight",
+    },
+    "kind": "killer-addons",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
 }
 `;
 
@@ -39,6 +164,231 @@ exports[`golden regression > addons-blight 1`] = `
 }
 `;
 
+exports[`golden regression > addons-the-trapper > metadata 1`] = `
+{
+  "The-Trapper-killer-addons-icons.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBDLeague",
+    "content": {
+      "addons": [
+        {
+          "name": "Bear Oil",
+          "rarity": "Common",
+          "slug": "the-trapper/bear-oil",
+        },
+        {
+          "name": "Makeshift Wrap",
+          "rarity": "Common",
+          "slug": "the-trapper/makeshift-wrap",
+        },
+        {
+          "name": "Padded Jaws",
+          "rarity": "Common",
+          "slug": "the-trapper/padded-jaws",
+        },
+        {
+          "name": "Trapper Gloves",
+          "rarity": "Common",
+          "slug": "the-trapper/trapper-gloves",
+        },
+        {
+          "name": "4-Coil Spring Kit",
+          "rarity": "Uncommon",
+          "slug": "the-trapper/4-coil-spring-kit",
+        },
+        {
+          "name": "Coffee Grounds",
+          "rarity": "Uncommon",
+          "slug": "the-trapper/coffee-grounds",
+        },
+        {
+          "name": "Lengthened Jaws",
+          "rarity": "Uncommon",
+          "slug": "the-trapper/lengthened-jaws",
+        },
+        {
+          "name": "Serrated Jaws",
+          "rarity": "Uncommon",
+          "slug": "the-trapper/serrated-jaws",
+        },
+        {
+          "name": "Wax Brick",
+          "rarity": "Uncommon",
+          "slug": "the-trapper/wax-brick",
+        },
+        {
+          "name": "Fastening Tools",
+          "rarity": "Rare",
+          "slug": "the-trapper/fastening-tools",
+        },
+        {
+          "name": "Rusted Jaws",
+          "rarity": "Rare",
+          "slug": "the-trapper/rusted-jaws",
+        },
+        {
+          "name": "Secondary Coil",
+          "rarity": "Rare",
+          "slug": "the-trapper/secondary-coil",
+        },
+        {
+          "name": "Tar Bottle",
+          "rarity": "Rare",
+          "slug": "the-trapper/tar-bottle",
+        },
+        {
+          "name": "Trapper Bag",
+          "rarity": "Rare",
+          "slug": "the-trapper/trapper-bag",
+        },
+        {
+          "name": "Oily Coil",
+          "rarity": "Very Rare",
+          "slug": "the-trapper/oily-coil",
+        },
+        {
+          "name": "Tension Spring",
+          "rarity": "Very Rare",
+          "slug": "the-trapper/tension-spring",
+        },
+        {
+          "name": "Bloody Coil",
+          "rarity": "Ultra Rare",
+          "slug": "the-trapper/bloody-coil",
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": true,
+    "killer": {
+      "name": "The Trapper",
+      "slug": "the-trapper",
+    },
+    "kind": "killer-addons",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+  "The-Trapper-killer-addons.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBDLeague",
+    "content": {
+      "addons": [
+        {
+          "name": "Bear Oil",
+          "rarity": "Common",
+          "slug": "the-trapper/bear-oil",
+        },
+        {
+          "name": "Makeshift Wrap",
+          "rarity": "Common",
+          "slug": "the-trapper/makeshift-wrap",
+        },
+        {
+          "name": "Padded Jaws",
+          "rarity": "Common",
+          "slug": "the-trapper/padded-jaws",
+        },
+        {
+          "name": "Trapper Gloves",
+          "rarity": "Common",
+          "slug": "the-trapper/trapper-gloves",
+        },
+        {
+          "name": "4-Coil Spring Kit",
+          "rarity": "Uncommon",
+          "slug": "the-trapper/4-coil-spring-kit",
+        },
+        {
+          "name": "Coffee Grounds",
+          "rarity": "Uncommon",
+          "slug": "the-trapper/coffee-grounds",
+        },
+        {
+          "name": "Lengthened Jaws",
+          "rarity": "Uncommon",
+          "slug": "the-trapper/lengthened-jaws",
+        },
+        {
+          "name": "Serrated Jaws",
+          "rarity": "Uncommon",
+          "slug": "the-trapper/serrated-jaws",
+        },
+        {
+          "name": "Wax Brick",
+          "rarity": "Uncommon",
+          "slug": "the-trapper/wax-brick",
+        },
+        {
+          "name": "Fastening Tools",
+          "rarity": "Rare",
+          "slug": "the-trapper/fastening-tools",
+        },
+        {
+          "name": "Rusted Jaws",
+          "rarity": "Rare",
+          "slug": "the-trapper/rusted-jaws",
+        },
+        {
+          "name": "Secondary Coil",
+          "rarity": "Rare",
+          "slug": "the-trapper/secondary-coil",
+        },
+        {
+          "name": "Tar Bottle",
+          "rarity": "Rare",
+          "slug": "the-trapper/tar-bottle",
+        },
+        {
+          "name": "Trapper Bag",
+          "rarity": "Rare",
+          "slug": "the-trapper/trapper-bag",
+        },
+        {
+          "name": "Oily Coil",
+          "rarity": "Very Rare",
+          "slug": "the-trapper/oily-coil",
+        },
+        {
+          "name": "Tension Spring",
+          "rarity": "Very Rare",
+          "slug": "the-trapper/tension-spring",
+        },
+        {
+          "name": "Bloody Coil",
+          "rarity": "Ultra Rare",
+          "slug": "the-trapper/bloody-coil",
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Trapper",
+      "slug": "the-trapper",
+    },
+    "kind": "killer-addons",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+}
+`;
+
 exports[`golden regression > addons-the-trapper 1`] = `
 {
   "assetsRef": null,
@@ -56,6 +406,172 @@ exports[`golden regression > addons-the-trapper 1`] = `
   "tool": "balancing-sheet-generator",
   "version": "test",
   "warnings": [],
+}
+`;
+
+exports[`golden regression > builds-blight-survivors > metadata 1`] = `
+{
+  "The-Blight-survivor-builds.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBD Arena",
+    "content": {
+      "rows": [
+        {
+          "addons": [
+            null,
+            null,
+          ],
+          "item": null,
+          "offering": {
+            "name": "Vigo's Shroud",
+            "slug": "vigo-s-shroud",
+          },
+          "perks": [
+            {
+              "name": "Lithe",
+              "slug": "lithe",
+            },
+            {
+              "name": "Finesse",
+              "slug": "finesse",
+            },
+            {
+              "name": "Plot Twist",
+              "slug": "plot-twist",
+            },
+            {
+              "name": "Will to Live",
+              "slug": "will-to-live",
+            },
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Bandages",
+              "slug": "med-kit/bandages",
+            },
+            {
+              "name": "Gel Dressings",
+              "slug": "med-kit/gel-dressings",
+            },
+          ],
+          "item": {
+            "name": "Ranger Med-Kit",
+            "slug": "med-kit/ranger-med-kit",
+          },
+          "offering": {
+            "name": "Vigo's Shroud",
+            "slug": "vigo-s-shroud",
+          },
+          "perks": [
+            {
+              "name": "Overcome",
+              "slug": "overcome",
+            },
+            {
+              "name": "Deliverance",
+              "slug": "deliverance",
+            },
+            {
+              "name": "Unbreakable",
+              "slug": "unbreakable",
+            },
+            {
+              "name": "Desperate Measures",
+              "slug": "desperate-measures",
+            },
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Battery",
+              "slug": "flashlight/battery",
+            },
+            {
+              "name": "Leather Grip",
+              "slug": "flashlight/leather-grip",
+            },
+          ],
+          "item": {
+            "name": "Sport Flashlight",
+            "slug": "flashlight/sport-flashlight",
+          },
+          "offering": {
+            "name": "Bloodied Blueprint",
+            "slug": "bloodied-blueprint",
+          },
+          "perks": [
+            {
+              "name": "Sprint Burst",
+              "slug": "sprint-burst",
+            },
+            {
+              "name": "Tenacity",
+              "slug": "tenacity",
+            },
+            {
+              "name": "For the People",
+              "slug": "for-the-people",
+            },
+            {
+              "name": "Fixated",
+              "slug": "fixated",
+            },
+          ],
+        },
+        {
+          "addons": [
+            null,
+            null,
+          ],
+          "item": null,
+          "offering": {
+            "name": "Annotated Blueprint",
+            "slug": "annotated-blueprint",
+          },
+          "perks": [
+            {
+              "name": "Dead Hard",
+              "slug": "dead-hard",
+            },
+            {
+              "name": "Iron Will",
+              "slug": "iron-will",
+            },
+            {
+              "name": "Urban Evasion",
+              "slug": "urban-evasion",
+            },
+            {
+              "name": "Botany Knowledge",
+              "slug": "botany-knowledge",
+            },
+          ],
+        },
+      ],
+      "title": null,
+      "violations": [],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Blight",
+      "slug": "the-blight",
+    },
+    "kind": "survivor-builds",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
 }
 `;
 
@@ -79,6 +595,154 @@ exports[`golden regression > builds-blight-survivors 1`] = `
 }
 `;
 
+exports[`golden regression > builds-lich-killer > metadata 1`] = `
+{
+  "The-Lich-killer-builds.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBD Arena",
+    "content": {
+      "rows": [
+        {
+          "addons": [
+            null,
+            null,
+          ],
+          "item": null,
+          "offering": {
+            "name": "Cut Coin",
+            "slug": "cut-coin",
+          },
+          "perks": [
+            {
+              "name": "Hex: Ruin",
+              "slug": "hex-ruin",
+            },
+            {
+              "name": "Hex: Crowd Control",
+              "slug": "hex-crowd-control",
+            },
+            {
+              "name": "Hex: Pentimento",
+              "slug": "hex-pentimento",
+            },
+            {
+              "name": "Scourge Hook: Pain Resonance",
+              "slug": "scourge-hook-pain-resonance",
+            },
+          ],
+        },
+        {
+          "addons": [
+            null,
+            null,
+          ],
+          "item": null,
+          "offering": {
+            "name": "Cut Coin",
+            "slug": "cut-coin",
+          },
+          "perks": [
+            {
+              "name": "Hex: Ruin",
+              "slug": "hex-ruin",
+            },
+            {
+              "name": "Hex: Undying",
+              "slug": "hex-undying",
+            },
+            {
+              "name": "Hex: Pentimento",
+              "slug": "hex-pentimento",
+            },
+            {
+              "name": "Hex: Wretched Fate",
+              "slug": "hex-wretched-fate",
+            },
+          ],
+        },
+        {
+          "addons": [
+            null,
+            null,
+          ],
+          "item": null,
+          "offering": {
+            "name": "Cut Coin",
+            "slug": "cut-coin",
+          },
+          "perks": [
+            {
+              "name": "Agitation",
+              "slug": "agitation",
+            },
+            {
+              "name": "Forced Hesitation",
+              "slug": "forced-hesitation",
+            },
+            {
+              "name": "Scourge Hook: Pain Resonance",
+              "slug": "scourge-hook-pain-resonance",
+            },
+            {
+              "name": "Corrupt Intervention",
+              "slug": "corrupt-intervention",
+            },
+          ],
+        },
+        {
+          "addons": [
+            null,
+            null,
+          ],
+          "item": null,
+          "offering": {
+            "name": "Cut Coin",
+            "slug": "cut-coin",
+          },
+          "perks": [
+            {
+              "name": "Turn Back the Clock",
+              "slug": "turn-back-the-clock",
+            },
+            {
+              "name": "Scourge Hook: Pain Resonance",
+              "slug": "scourge-hook-pain-resonance",
+            },
+            {
+              "name": "Corrupt Intervention",
+              "slug": "corrupt-intervention",
+            },
+            {
+              "name": "Grim Embrace",
+              "slug": "grim-embrace",
+            },
+          ],
+        },
+      ],
+      "title": null,
+      "violations": [],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Lich",
+      "slug": "the-lich",
+    },
+    "kind": "killer-builds",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+}
+`;
+
 exports[`golden regression > builds-lich-killer 1`] = `
 {
   "assetsRef": null,
@@ -96,6 +760,687 @@ exports[`golden regression > builds-lich-killer 1`] = `
   "tool": "balancing-sheet-generator",
   "version": "test",
   "warnings": [],
+}
+`;
+
+exports[`golden regression > builds-the-trapper > metadata 1`] = `
+{
+  "The-Trapper-killer-builds-icons.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBDLeague",
+    "content": {
+      "rows": [
+        {
+          "addons": [
+            {
+              "name": "Trapper Bag",
+              "slug": "the-trapper/trapper-bag",
+            },
+            {
+              "name": "Bloody Coil",
+              "slug": "the-trapper/bloody-coil",
+            },
+          ],
+          "item": null,
+          "offering": {
+            "name": "Ebony Memento Mori",
+            "slug": "ebony-memento-mori",
+          },
+          "perks": [
+            {
+              "name": "Corrupt Intervention",
+              "slug": "corrupt-intervention",
+            },
+            {
+              "name": "Discordance",
+              "slug": "discordance",
+            },
+            {
+              "name": "Lethal Pursuer",
+              "slug": "lethal-pursuer",
+            },
+            {
+              "name": "Bitter Murmur",
+              "slug": "bitter-murmur",
+            },
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Honing Stone",
+              "slug": "the-trapper/honing-stone",
+            },
+            {
+              "name": "Iridescent Stone",
+              "slug": "the-trapper/iridescent-stone",
+            },
+          ],
+          "item": null,
+          "offering": {
+            "name": "Ivory Memento Mori",
+            "slug": "ivory-memento-mori",
+          },
+          "perks": [
+            {
+              "name": "Scourge Hook: Pain Resonance",
+              "slug": "scourge-hook-pain-resonance",
+            },
+            {
+              "name": "Pop Goes the Weasel",
+              "slug": "pop-goes-the-weasel",
+            },
+            {
+              "name": "Sloppy Butcher",
+              "slug": "sloppy-butcher",
+            },
+            null,
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Tar Bottle",
+              "slug": "the-trapper/tar-bottle",
+            },
+            null,
+          ],
+          "item": null,
+          "offering": null,
+          "perks": [
+            {
+              "name": "Dead Man's Switch",
+              "slug": "dead-man-s-switch",
+            },
+            {
+              "name": "Starstruck",
+              "slug": "starstruck",
+            },
+            {
+              "name": "Nowhere to Hide",
+              "slug": "nowhere-to-hide",
+            },
+            {
+              "name": "Territorial Imperative",
+              "slug": "territorial-imperative",
+            },
+          ],
+        },
+      ],
+      "title": null,
+      "violations": [
+        {
+          "message": "Build 2: may not bring "Scourge Hook: Pain Resonance" and "Pop Goes the Weasel" together.",
+          "row": 2,
+          "rule": "combo-ban",
+          "slots": [
+            "perk:1",
+            "perk:2",
+          ],
+        },
+        {
+          "message": "Build 3: "Dead Man's Switch" is not on the allowed killer perk list.",
+          "row": 3,
+          "rule": "perk-banned",
+          "slots": [
+            "perk:1",
+          ],
+        },
+        {
+          "message": "Build 3: "Starstruck" is not on the allowed killer perk list.",
+          "row": 3,
+          "rule": "perk-banned",
+          "slots": [
+            "perk:2",
+          ],
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": true,
+    "killer": {
+      "name": "The Trapper",
+      "slug": "the-trapper",
+    },
+    "kind": "killer-builds",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+  "The-Trapper-killer-builds.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBDLeague",
+    "content": {
+      "rows": [
+        {
+          "addons": [
+            {
+              "name": "Trapper Bag",
+              "slug": "the-trapper/trapper-bag",
+            },
+            {
+              "name": "Bloody Coil",
+              "slug": "the-trapper/bloody-coil",
+            },
+          ],
+          "item": null,
+          "offering": {
+            "name": "Ebony Memento Mori",
+            "slug": "ebony-memento-mori",
+          },
+          "perks": [
+            {
+              "name": "Corrupt Intervention",
+              "slug": "corrupt-intervention",
+            },
+            {
+              "name": "Discordance",
+              "slug": "discordance",
+            },
+            {
+              "name": "Lethal Pursuer",
+              "slug": "lethal-pursuer",
+            },
+            {
+              "name": "Bitter Murmur",
+              "slug": "bitter-murmur",
+            },
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Honing Stone",
+              "slug": "the-trapper/honing-stone",
+            },
+            {
+              "name": "Iridescent Stone",
+              "slug": "the-trapper/iridescent-stone",
+            },
+          ],
+          "item": null,
+          "offering": {
+            "name": "Ivory Memento Mori",
+            "slug": "ivory-memento-mori",
+          },
+          "perks": [
+            {
+              "name": "Scourge Hook: Pain Resonance",
+              "slug": "scourge-hook-pain-resonance",
+            },
+            {
+              "name": "Pop Goes the Weasel",
+              "slug": "pop-goes-the-weasel",
+            },
+            {
+              "name": "Sloppy Butcher",
+              "slug": "sloppy-butcher",
+            },
+            null,
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Tar Bottle",
+              "slug": "the-trapper/tar-bottle",
+            },
+            null,
+          ],
+          "item": null,
+          "offering": null,
+          "perks": [
+            {
+              "name": "Dead Man's Switch",
+              "slug": "dead-man-s-switch",
+            },
+            {
+              "name": "Starstruck",
+              "slug": "starstruck",
+            },
+            {
+              "name": "Nowhere to Hide",
+              "slug": "nowhere-to-hide",
+            },
+            {
+              "name": "Territorial Imperative",
+              "slug": "territorial-imperative",
+            },
+          ],
+        },
+      ],
+      "title": null,
+      "violations": [
+        {
+          "message": "Build 2: may not bring "Scourge Hook: Pain Resonance" and "Pop Goes the Weasel" together.",
+          "row": 2,
+          "rule": "combo-ban",
+          "slots": [
+            "perk:1",
+            "perk:2",
+          ],
+        },
+        {
+          "message": "Build 3: "Dead Man's Switch" is not on the allowed killer perk list.",
+          "row": 3,
+          "rule": "perk-banned",
+          "slots": [
+            "perk:1",
+          ],
+        },
+        {
+          "message": "Build 3: "Starstruck" is not on the allowed killer perk list.",
+          "row": 3,
+          "rule": "perk-banned",
+          "slots": [
+            "perk:2",
+          ],
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Trapper",
+      "slug": "the-trapper",
+    },
+    "kind": "killer-builds",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+  "The-Trapper-survivor-builds-icons.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBDLeague",
+    "content": {
+      "rows": [
+        {
+          "addons": [
+            {
+              "name": "Wide Lens",
+              "slug": "flashlight/wide-lens",
+            },
+            {
+              "name": "Power Bulb",
+              "slug": "flashlight/power-bulb",
+            },
+          ],
+          "item": {
+            "name": "Sport Flashlight",
+            "slug": "flashlight/sport-flashlight",
+          },
+          "offering": {
+            "name": "Shroud of Union",
+            "slug": "shroud-of-union",
+          },
+          "perks": [
+            {
+              "name": "Sprint Burst",
+              "slug": "sprint-burst",
+            },
+            {
+              "name": "Windows of Opportunity",
+              "slug": "windows-of-opportunity",
+            },
+            {
+              "name": "Prove Thyself",
+              "slug": "prove-thyself",
+            },
+            {
+              "name": "Resilience",
+              "slug": "resilience",
+            },
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Rubber Gloves",
+              "slug": "med-kit/rubber-gloves",
+            },
+            null,
+          ],
+          "item": {
+            "name": "First Aid Kit",
+            "slug": "med-kit/first-aid-kit",
+          },
+          "offering": null,
+          "perks": [
+            {
+              "name": "Empathy",
+              "slug": "empathy",
+            },
+            {
+              "name": "Bond",
+              "slug": "bond",
+            },
+            null,
+            null,
+          ],
+        },
+        {
+          "addons": [
+            null,
+            null,
+          ],
+          "item": null,
+          "offering": {
+            "name": "Vigo's Shroud",
+            "slug": "vigo-s-shroud",
+          },
+          "perks": [
+            {
+              "name": "Prove Thyself",
+              "slug": "prove-thyself",
+            },
+            {
+              "name": "Botany Knowledge",
+              "slug": "botany-knowledge",
+            },
+            {
+              "name": "Self-Care",
+              "slug": "self-care",
+            },
+            {
+              "name": "Inner Strength",
+              "slug": "inner-strength",
+            },
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Intense Halogen",
+              "slug": "flashlight/intense-halogen",
+            },
+            null,
+          ],
+          "item": {
+            "name": "Sport Flashlight",
+            "slug": "flashlight/sport-flashlight",
+          },
+          "offering": {
+            "name": "Chalk Pouch",
+            "slug": "chalk-pouch",
+          },
+          "perks": [
+            {
+              "name": "Windows of Opportunity",
+              "slug": "windows-of-opportunity",
+            },
+            {
+              "name": "Resilience",
+              "slug": "resilience",
+            },
+            {
+              "name": "Adrenaline",
+              "slug": "adrenaline",
+            },
+            {
+              "name": "Solidarity",
+              "slug": "solidarity",
+            },
+          ],
+        },
+      ],
+      "title": null,
+      "violations": [
+        {
+          "message": "Survivor 2: "Empathy" is not on the allowed survivor perk list.",
+          "row": 2,
+          "rule": "perk-banned",
+          "slots": [
+            "perk:1",
+          ],
+        },
+        {
+          "message": "Survivor 2: "First Aid Kit" is not on the allowed item list.",
+          "row": 2,
+          "rule": "item-banned",
+          "slots": [
+            "item:1",
+          ],
+        },
+        {
+          "message": "Survivor 3: may not bring "Prove Thyself" and "Botany Knowledge" together.",
+          "row": 3,
+          "rule": "combo-ban",
+          "slots": [
+            "perk:1",
+            "perk:2",
+          ],
+        },
+        {
+          "message": "Survivor 4: "Intense Halogen" is not on the allowed Flashlight add-on list.",
+          "row": 4,
+          "rule": "item-addon-banned",
+          "slots": [
+            "addon:1",
+          ],
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": true,
+    "killer": {
+      "name": "The Trapper",
+      "slug": "the-trapper",
+    },
+    "kind": "survivor-builds",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+  "The-Trapper-survivor-builds.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBDLeague",
+    "content": {
+      "rows": [
+        {
+          "addons": [
+            {
+              "name": "Wide Lens",
+              "slug": "flashlight/wide-lens",
+            },
+            {
+              "name": "Power Bulb",
+              "slug": "flashlight/power-bulb",
+            },
+          ],
+          "item": {
+            "name": "Sport Flashlight",
+            "slug": "flashlight/sport-flashlight",
+          },
+          "offering": {
+            "name": "Shroud of Union",
+            "slug": "shroud-of-union",
+          },
+          "perks": [
+            {
+              "name": "Sprint Burst",
+              "slug": "sprint-burst",
+            },
+            {
+              "name": "Windows of Opportunity",
+              "slug": "windows-of-opportunity",
+            },
+            {
+              "name": "Prove Thyself",
+              "slug": "prove-thyself",
+            },
+            {
+              "name": "Resilience",
+              "slug": "resilience",
+            },
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Rubber Gloves",
+              "slug": "med-kit/rubber-gloves",
+            },
+            null,
+          ],
+          "item": {
+            "name": "First Aid Kit",
+            "slug": "med-kit/first-aid-kit",
+          },
+          "offering": null,
+          "perks": [
+            {
+              "name": "Empathy",
+              "slug": "empathy",
+            },
+            {
+              "name": "Bond",
+              "slug": "bond",
+            },
+            null,
+            null,
+          ],
+        },
+        {
+          "addons": [
+            null,
+            null,
+          ],
+          "item": null,
+          "offering": {
+            "name": "Vigo's Shroud",
+            "slug": "vigo-s-shroud",
+          },
+          "perks": [
+            {
+              "name": "Prove Thyself",
+              "slug": "prove-thyself",
+            },
+            {
+              "name": "Botany Knowledge",
+              "slug": "botany-knowledge",
+            },
+            {
+              "name": "Self-Care",
+              "slug": "self-care",
+            },
+            {
+              "name": "Inner Strength",
+              "slug": "inner-strength",
+            },
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Intense Halogen",
+              "slug": "flashlight/intense-halogen",
+            },
+            null,
+          ],
+          "item": {
+            "name": "Sport Flashlight",
+            "slug": "flashlight/sport-flashlight",
+          },
+          "offering": {
+            "name": "Chalk Pouch",
+            "slug": "chalk-pouch",
+          },
+          "perks": [
+            {
+              "name": "Windows of Opportunity",
+              "slug": "windows-of-opportunity",
+            },
+            {
+              "name": "Resilience",
+              "slug": "resilience",
+            },
+            {
+              "name": "Adrenaline",
+              "slug": "adrenaline",
+            },
+            {
+              "name": "Solidarity",
+              "slug": "solidarity",
+            },
+          ],
+        },
+      ],
+      "title": null,
+      "violations": [
+        {
+          "message": "Survivor 2: "Empathy" is not on the allowed survivor perk list.",
+          "row": 2,
+          "rule": "perk-banned",
+          "slots": [
+            "perk:1",
+          ],
+        },
+        {
+          "message": "Survivor 2: "First Aid Kit" is not on the allowed item list.",
+          "row": 2,
+          "rule": "item-banned",
+          "slots": [
+            "item:1",
+          ],
+        },
+        {
+          "message": "Survivor 3: may not bring "Prove Thyself" and "Botany Knowledge" together.",
+          "row": 3,
+          "rule": "combo-ban",
+          "slots": [
+            "perk:1",
+            "perk:2",
+          ],
+        },
+        {
+          "message": "Survivor 4: "Intense Halogen" is not on the allowed Flashlight add-on list.",
+          "row": 4,
+          "rule": "item-addon-banned",
+          "slots": [
+            "addon:1",
+          ],
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Trapper",
+      "slug": "the-trapper",
+    },
+    "kind": "survivor-builds",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
 }
 `;
 
@@ -189,6 +1534,134 @@ exports[`golden regression > builds-the-trapper 1`] = `
 }
 `;
 
+exports[`golden regression > builds-the-trapper-no-rules > metadata 1`] = `
+{
+  "The-Trapper-killer-builds.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBDLeague",
+    "content": {
+      "rows": [
+        {
+          "addons": [
+            {
+              "name": "Trapper Bag",
+              "slug": "the-trapper/trapper-bag",
+            },
+            {
+              "name": "Bloody Coil",
+              "slug": "the-trapper/bloody-coil",
+            },
+          ],
+          "item": null,
+          "offering": {
+            "name": "Ebony Memento Mori",
+            "slug": "ebony-memento-mori",
+          },
+          "perks": [
+            {
+              "name": "Corrupt Intervention",
+              "slug": "corrupt-intervention",
+            },
+            {
+              "name": "Discordance",
+              "slug": "discordance",
+            },
+            {
+              "name": "Lethal Pursuer",
+              "slug": "lethal-pursuer",
+            },
+            {
+              "name": "Bitter Murmur",
+              "slug": "bitter-murmur",
+            },
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Honing Stone",
+              "slug": "the-trapper/honing-stone",
+            },
+            {
+              "name": "Iridescent Stone",
+              "slug": "the-trapper/iridescent-stone",
+            },
+          ],
+          "item": null,
+          "offering": {
+            "name": "Ivory Memento Mori",
+            "slug": "ivory-memento-mori",
+          },
+          "perks": [
+            {
+              "name": "Scourge Hook: Pain Resonance",
+              "slug": "scourge-hook-pain-resonance",
+            },
+            {
+              "name": "Pop Goes the Weasel",
+              "slug": "pop-goes-the-weasel",
+            },
+            {
+              "name": "Sloppy Butcher",
+              "slug": "sloppy-butcher",
+            },
+            null,
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Tar Bottle",
+              "slug": "the-trapper/tar-bottle",
+            },
+            null,
+          ],
+          "item": null,
+          "offering": null,
+          "perks": [
+            {
+              "name": "Dead Man's Switch",
+              "slug": "dead-man-s-switch",
+            },
+            {
+              "name": "Starstruck",
+              "slug": "starstruck",
+            },
+            {
+              "name": "Nowhere to Hide",
+              "slug": "nowhere-to-hide",
+            },
+            {
+              "name": "Territorial Imperative",
+              "slug": "territorial-imperative",
+            },
+          ],
+        },
+      ],
+      "title": null,
+      "violations": null,
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Trapper",
+      "slug": "the-trapper",
+    },
+    "kind": "killer-builds",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+}
+`;
+
 exports[`golden regression > builds-the-trapper-no-rules 1`] = `
 {
   "assetsRef": null,
@@ -205,6 +1678,175 @@ exports[`golden regression > builds-the-trapper-no-rules 1`] = `
   "tool": "balancing-sheet-generator",
   "version": "test",
   "warnings": [],
+}
+`;
+
+exports[`golden regression > items-blight > metadata 1`] = `
+{
+  "The-Blight-items-icons.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBD Arena - 1v4 Quartet Rank v1.1",
+    "content": {
+      "items": [
+        {
+          "addons": [
+            {
+              "name": "Battery",
+              "slug": "flashlight/battery",
+            },
+            {
+              "name": "Leather Grip",
+              "slug": "flashlight/leather-grip",
+            },
+            {
+              "name": "Power Bulb",
+              "slug": "flashlight/power-bulb",
+            },
+            {
+              "name": "Wide Lens",
+              "slug": "flashlight/wide-lens",
+            },
+          ],
+          "type": {
+            "name": "Flashlight",
+            "slug": "flashlight",
+          },
+          "variants": [
+            {
+              "name": "Sport Flashlight",
+              "slug": "flashlight/sport-flashlight",
+            },
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Bandages",
+              "slug": "med-kit/bandages",
+            },
+            {
+              "name": "Gel Dressings",
+              "slug": "med-kit/gel-dressings",
+            },
+          ],
+          "type": {
+            "name": "Med-Kit",
+            "slug": "med-kit",
+          },
+          "variants": [
+            {
+              "name": "Ranger Med-Kit",
+              "slug": "med-kit/ranger-med-kit",
+            },
+          ],
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": true,
+    "killer": {
+      "name": "The Blight",
+      "slug": "the-blight",
+    },
+    "kind": "items",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+  "The-Blight-items.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBD Arena - 1v4 Quartet Rank v1.1",
+    "content": {
+      "items": [
+        {
+          "addons": [
+            {
+              "name": "Battery",
+              "slug": "flashlight/battery",
+            },
+            {
+              "name": "Leather Grip",
+              "slug": "flashlight/leather-grip",
+            },
+            {
+              "name": "Power Bulb",
+              "slug": "flashlight/power-bulb",
+            },
+            {
+              "name": "Wide Lens",
+              "slug": "flashlight/wide-lens",
+            },
+          ],
+          "type": {
+            "name": "Flashlight",
+            "slug": "flashlight",
+          },
+          "variants": [
+            {
+              "name": "Sport Flashlight",
+              "slug": "flashlight/sport-flashlight",
+            },
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Bandages",
+              "slug": "med-kit/bandages",
+            },
+            {
+              "name": "Gel Dressings",
+              "slug": "med-kit/gel-dressings",
+            },
+          ],
+          "type": {
+            "name": "Med-Kit",
+            "slug": "med-kit",
+          },
+          "variants": [
+            {
+              "name": "Ranger Med-Kit",
+              "slug": "med-kit/ranger-med-kit",
+            },
+          ],
+        },
+      ],
+      "limits": {
+        "duplicate": [
+          {
+            "items": null,
+            "max": 1,
+            "scope": "team",
+          },
+        ],
+        "pick": [],
+      },
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Blight",
+      "slug": "the-blight",
+    },
+    "kind": "items",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
 }
 `;
 
@@ -228,6 +1870,270 @@ exports[`golden regression > items-blight 1`] = `
 }
 `;
 
+exports[`golden regression > items-the-trapper > metadata 1`] = `
+{
+  "The-Trapper-items.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBDLeague",
+    "content": {
+      "items": [
+        {
+          "addons": [
+            {
+              "name": "Battery",
+              "slug": "flashlight/battery",
+            },
+            {
+              "name": "Leather Grip",
+              "slug": "flashlight/leather-grip",
+            },
+            {
+              "name": "Power Bulb",
+              "slug": "flashlight/power-bulb",
+            },
+            {
+              "name": "Wide Lens",
+              "slug": "flashlight/wide-lens",
+            },
+          ],
+          "type": {
+            "name": "Flashlight",
+            "slug": "flashlight",
+          },
+          "variants": [
+            {
+              "name": "Sport Flashlight",
+              "slug": "flashlight/sport-flashlight",
+            },
+          ],
+        },
+        {
+          "addons": [
+            {
+              "name": "Abdominal Dressing",
+              "slug": "med-kit/abdominal-dressing",
+            },
+            {
+              "name": "Bandages",
+              "slug": "med-kit/bandages",
+            },
+            {
+              "name": "Butterfly Tape",
+              "slug": "med-kit/butterfly-tape",
+            },
+            {
+              "name": "Gauze Roll",
+              "slug": "med-kit/gauze-roll",
+            },
+            {
+              "name": "Gel Dressings",
+              "slug": "med-kit/gel-dressings",
+            },
+            {
+              "name": "Medical Scissors",
+              "slug": "med-kit/medical-scissors",
+            },
+            {
+              "name": "Needle & Thread",
+              "slug": "med-kit/needle-thread",
+            },
+            {
+              "name": "Refined Serum",
+              "slug": "med-kit/refined-serum",
+            },
+            {
+              "name": "Rubber Gloves",
+              "slug": "med-kit/rubber-gloves",
+            },
+            {
+              "name": "Self Adherent Wrap",
+              "slug": "med-kit/self-adherent-wrap",
+            },
+            {
+              "name": "Sponge",
+              "slug": "med-kit/sponge",
+            },
+            {
+              "name": "Surgical Suture",
+              "slug": "med-kit/surgical-suture",
+            },
+          ],
+          "type": {
+            "name": "Med-Kit",
+            "slug": "med-kit",
+          },
+          "variants": [
+            {
+              "name": "All Hallows' Eve Lunchbox",
+              "slug": "med-kit/all-hallows-eve-lunchbox",
+            },
+            {
+              "name": "Camping Aid Kit",
+              "slug": "med-kit/camping-aid-kit",
+            },
+            {
+              "name": "Emergency Med-Kit",
+              "slug": "med-kit/emergency-med-kit",
+            },
+            {
+              "name": "First Aid Kit",
+              "slug": "med-kit/first-aid-kit",
+            },
+            {
+              "name": "Masquerade Med-Kit",
+              "slug": "med-kit/masquerade-med-kit",
+            },
+            {
+              "name": "Ranger Med-Kit",
+              "slug": "med-kit/ranger-med-kit",
+            },
+          ],
+        },
+        {
+          "addons": [],
+          "type": {
+            "name": "Toolbox",
+            "slug": "toolbox",
+          },
+          "variants": [
+            {
+              "name": "Alex's Toolbox",
+              "slug": "toolbox/alex-s-toolbox",
+            },
+            {
+              "name": "Anniversary Toolbox",
+              "slug": "toolbox/anniversary-toolbox",
+            },
+            {
+              "name": "Commodious Toolbox",
+              "slug": "toolbox/commodious-toolbox",
+            },
+            {
+              "name": "Engineer's Toolbox",
+              "slug": "toolbox/engineer-s-toolbox",
+            },
+            {
+              "name": "Festive Toolbox",
+              "slug": "toolbox/festive-toolbox",
+            },
+            {
+              "name": "Masquerade Toolbox",
+              "slug": "toolbox/masquerade-toolbox",
+            },
+            {
+              "name": "Mechanic's Toolbox",
+              "slug": "toolbox/mechanic-s-toolbox",
+            },
+            {
+              "name": "Toolbox",
+              "slug": "toolbox/toolbox",
+            },
+            {
+              "name": "Worn-Out Tools",
+              "slug": "toolbox/worn-out-tools",
+            },
+          ],
+        },
+      ],
+      "limits": {
+        "duplicate": [
+          {
+            "items": null,
+            "max": 1,
+            "scope": "team",
+          },
+        ],
+        "pick": [
+          {
+            "items": [
+              {
+                "name": "Alex's Toolbox",
+                "slug": "toolbox/alex-s-toolbox",
+              },
+              {
+                "name": "All Hallows' Eve Lunchbox",
+                "slug": "med-kit/all-hallows-eve-lunchbox",
+              },
+              {
+                "name": "Anniversary Toolbox",
+                "slug": "toolbox/anniversary-toolbox",
+              },
+              {
+                "name": "Camping Aid Kit",
+                "slug": "med-kit/camping-aid-kit",
+              },
+              {
+                "name": "Commodious Toolbox",
+                "slug": "toolbox/commodious-toolbox",
+              },
+              {
+                "name": "Emergency Med-Kit",
+                "slug": "med-kit/emergency-med-kit",
+              },
+              {
+                "name": "Engineer's Toolbox",
+                "slug": "toolbox/engineer-s-toolbox",
+              },
+              {
+                "name": "Festive Toolbox",
+                "slug": "toolbox/festive-toolbox",
+              },
+              {
+                "name": "First Aid Kit",
+                "slug": "med-kit/first-aid-kit",
+              },
+              {
+                "name": "Masquerade Med-Kit",
+                "slug": "med-kit/masquerade-med-kit",
+              },
+              {
+                "name": "Masquerade Toolbox",
+                "slug": "toolbox/masquerade-toolbox",
+              },
+              {
+                "name": "Mechanic's Toolbox",
+                "slug": "toolbox/mechanic-s-toolbox",
+              },
+              {
+                "name": "Ranger Med-Kit",
+                "slug": "med-kit/ranger-med-kit",
+              },
+              {
+                "name": "Toolbox",
+                "slug": "toolbox/toolbox",
+              },
+              {
+                "name": "Worn-Out Tools",
+                "slug": "toolbox/worn-out-tools",
+              },
+            ],
+            "max": 2,
+            "scope": "team",
+          },
+        ],
+      },
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Trapper",
+      "slug": "the-trapper",
+    },
+    "kind": "items",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+}
+`;
+
 exports[`golden regression > items-the-trapper 1`] = `
 {
   "assetsRef": null,
@@ -244,6 +2150,615 @@ exports[`golden regression > items-the-trapper 1`] = `
   "tool": "balancing-sheet-generator",
   "version": "test",
   "warnings": [],
+}
+`;
+
+exports[`golden regression > perks-blight > metadata 1`] = `
+{
+  "The-Blight-killer-perks-icons.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBD Arena - 1v4 Quartet Rank v1.1",
+    "content": {
+      "perks": [
+        {
+          "name": "Call of Brine",
+          "slug": "call-of-brine",
+        },
+        {
+          "name": "Corrupt Intervention",
+          "slug": "corrupt-intervention",
+        },
+        {
+          "name": "Coulrophobia",
+          "slug": "coulrophobia",
+        },
+        {
+          "name": "Cull the Weak",
+          "slug": "cull-the-weak",
+        },
+        {
+          "name": "Deathbound",
+          "slug": "deathbound",
+        },
+        {
+          "name": "Eruption",
+          "slug": "eruption",
+        },
+        {
+          "name": "Furtive Chase",
+          "slug": "furtive-chase",
+        },
+        {
+          "name": "Hex: Huntress Lullaby",
+          "slug": "hex-huntress-lullaby",
+        },
+        {
+          "name": "Hex: The Third Seal",
+          "slug": "hex-the-third-seal",
+        },
+        {
+          "name": "Leverage",
+          "slug": "leverage",
+        },
+        {
+          "name": "Oppression",
+          "slug": "oppression",
+        },
+        {
+          "name": "Overcharge",
+          "slug": "overcharge",
+        },
+        {
+          "name": "Pop Goes the Weasel",
+          "slug": "pop-goes-the-weasel",
+        },
+        {
+          "name": "Scourge Hook: Jagged Compass",
+          "slug": "scourge-hook-jagged-compass",
+        },
+        {
+          "name": "Scourge Hook: Weeping Wounds",
+          "slug": "scourge-hook-weeping-wounds",
+        },
+        {
+          "name": "Surveillance",
+          "slug": "surveillance",
+        },
+        {
+          "name": "Thanatophobia",
+          "slug": "thanatophobia",
+        },
+        {
+          "name": "Thrilling Tremors",
+          "slug": "thrilling-tremors",
+        },
+        {
+          "name": "Tinkerer",
+          "slug": "tinkerer",
+        },
+        {
+          "name": "Trail of Torment",
+          "slug": "trail-of-torment",
+        },
+        {
+          "name": "Turn Back the Clock",
+          "slug": "turn-back-the-clock",
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": true,
+    "killer": {
+      "name": "The Blight",
+      "slug": "the-blight",
+    },
+    "kind": "killer-perks",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+  "The-Blight-killer-perks.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBD Arena - 1v4 Quartet Rank v1.1",
+    "content": {
+      "limits": {
+        "combo": [],
+        "duplicate": [],
+        "pick": [],
+      },
+      "perks": [
+        {
+          "name": "Call of Brine",
+          "slug": "call-of-brine",
+        },
+        {
+          "name": "Corrupt Intervention",
+          "slug": "corrupt-intervention",
+        },
+        {
+          "name": "Coulrophobia",
+          "slug": "coulrophobia",
+        },
+        {
+          "name": "Cull the Weak",
+          "slug": "cull-the-weak",
+        },
+        {
+          "name": "Deathbound",
+          "slug": "deathbound",
+        },
+        {
+          "name": "Eruption",
+          "slug": "eruption",
+        },
+        {
+          "name": "Furtive Chase",
+          "slug": "furtive-chase",
+        },
+        {
+          "name": "Hex: Huntress Lullaby",
+          "slug": "hex-huntress-lullaby",
+        },
+        {
+          "name": "Hex: The Third Seal",
+          "slug": "hex-the-third-seal",
+        },
+        {
+          "name": "Leverage",
+          "slug": "leverage",
+        },
+        {
+          "name": "Oppression",
+          "slug": "oppression",
+        },
+        {
+          "name": "Overcharge",
+          "slug": "overcharge",
+        },
+        {
+          "name": "Pop Goes the Weasel",
+          "slug": "pop-goes-the-weasel",
+        },
+        {
+          "name": "Scourge Hook: Jagged Compass",
+          "slug": "scourge-hook-jagged-compass",
+        },
+        {
+          "name": "Scourge Hook: Weeping Wounds",
+          "slug": "scourge-hook-weeping-wounds",
+        },
+        {
+          "name": "Surveillance",
+          "slug": "surveillance",
+        },
+        {
+          "name": "Thanatophobia",
+          "slug": "thanatophobia",
+        },
+        {
+          "name": "Thrilling Tremors",
+          "slug": "thrilling-tremors",
+        },
+        {
+          "name": "Tinkerer",
+          "slug": "tinkerer",
+        },
+        {
+          "name": "Trail of Torment",
+          "slug": "trail-of-torment",
+        },
+        {
+          "name": "Turn Back the Clock",
+          "slug": "turn-back-the-clock",
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Blight",
+      "slug": "the-blight",
+    },
+    "kind": "killer-perks",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+  "The-Blight-survivor-perks-icons.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBD Arena - 1v4 Quartet Rank v1.1",
+    "content": {
+      "perks": [
+        {
+          "name": "Balanced Landing",
+          "slug": "balanced-landing",
+        },
+        {
+          "name": "Bite the Bullet",
+          "slug": "bite-the-bullet",
+        },
+        {
+          "name": "Bond",
+          "slug": "bond",
+        },
+        {
+          "name": "Botany Knowledge",
+          "slug": "botany-knowledge",
+        },
+        {
+          "name": "Champion of Light",
+          "slug": "champion-of-light",
+        },
+        {
+          "name": "Chemical Trap",
+          "slug": "chemical-trap",
+        },
+        {
+          "name": "Dead Hard",
+          "slug": "dead-hard",
+        },
+        {
+          "name": "Deja Vu",
+          "slug": "deja-vu",
+        },
+        {
+          "name": "Deliverance",
+          "slug": "deliverance",
+        },
+        {
+          "name": "Desperate Measures",
+          "slug": "desperate-measures",
+        },
+        {
+          "name": "Detective's Hunch",
+          "slug": "detective-s-hunch",
+        },
+        {
+          "name": "Do No Harm",
+          "slug": "do-no-harm",
+        },
+        {
+          "name": "Finesse",
+          "slug": "finesse",
+        },
+        {
+          "name": "Five Moves Ahead",
+          "slug": "five-moves-ahead",
+        },
+        {
+          "name": "Fixated",
+          "slug": "fixated",
+        },
+        {
+          "name": "Flow State",
+          "slug": "flow-state",
+        },
+        {
+          "name": "For the People",
+          "slug": "for-the-people",
+        },
+        {
+          "name": "Head On",
+          "slug": "head-on",
+        },
+        {
+          "name": "Inner Strength",
+          "slug": "inner-strength",
+        },
+        {
+          "name": "Iron Will",
+          "slug": "iron-will",
+        },
+        {
+          "name": "Leader",
+          "slug": "leader",
+        },
+        {
+          "name": "Light-Footed",
+          "slug": "light-footed",
+        },
+        {
+          "name": "Lithe",
+          "slug": "lithe",
+        },
+        {
+          "name": "Lucky Star",
+          "slug": "lucky-star",
+        },
+        {
+          "name": "Made for This",
+          "slug": "made-for-this",
+        },
+        {
+          "name": "No Mither",
+          "slug": "no-mither",
+        },
+        {
+          "name": "Overcome",
+          "slug": "overcome",
+        },
+        {
+          "name": "Plot Twist",
+          "slug": "plot-twist",
+        },
+        {
+          "name": "Quick and Quiet",
+          "slug": "quick-and-quiet",
+        },
+        {
+          "name": "Second Wind",
+          "slug": "second-wind",
+        },
+        {
+          "name": "Self-Care",
+          "slug": "self-care",
+        },
+        {
+          "name": "Smash Hit",
+          "slug": "smash-hit",
+        },
+        {
+          "name": "Sprint Burst",
+          "slug": "sprint-burst",
+        },
+        {
+          "name": "Tenacity",
+          "slug": "tenacity",
+        },
+        {
+          "name": "Unbreakable",
+          "slug": "unbreakable",
+        },
+        {
+          "name": "Urban Evasion",
+          "slug": "urban-evasion",
+        },
+        {
+          "name": "Visionary",
+          "slug": "visionary",
+        },
+        {
+          "name": "We'll Make It",
+          "slug": "we-ll-make-it",
+        },
+        {
+          "name": "Will to Live",
+          "slug": "will-to-live",
+        },
+        {
+          "name": "Windows of Opportunity",
+          "slug": "windows-of-opportunity",
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": true,
+    "killer": {
+      "name": "The Blight",
+      "slug": "the-blight",
+    },
+    "kind": "survivor-perks",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+  "The-Blight-survivor-perks.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBD Arena - 1v4 Quartet Rank v1.1",
+    "content": {
+      "limits": {
+        "combo": [],
+        "duplicate": [
+          {
+            "max": 1,
+            "perks": null,
+            "scope": "team",
+          },
+        ],
+        "pick": [],
+      },
+      "perks": [
+        {
+          "name": "Balanced Landing",
+          "slug": "balanced-landing",
+        },
+        {
+          "name": "Bite the Bullet",
+          "slug": "bite-the-bullet",
+        },
+        {
+          "name": "Bond",
+          "slug": "bond",
+        },
+        {
+          "name": "Botany Knowledge",
+          "slug": "botany-knowledge",
+        },
+        {
+          "name": "Champion of Light",
+          "slug": "champion-of-light",
+        },
+        {
+          "name": "Chemical Trap",
+          "slug": "chemical-trap",
+        },
+        {
+          "name": "Dead Hard",
+          "slug": "dead-hard",
+        },
+        {
+          "name": "Deja Vu",
+          "slug": "deja-vu",
+        },
+        {
+          "name": "Deliverance",
+          "slug": "deliverance",
+        },
+        {
+          "name": "Desperate Measures",
+          "slug": "desperate-measures",
+        },
+        {
+          "name": "Detective's Hunch",
+          "slug": "detective-s-hunch",
+        },
+        {
+          "name": "Do No Harm",
+          "slug": "do-no-harm",
+        },
+        {
+          "name": "Finesse",
+          "slug": "finesse",
+        },
+        {
+          "name": "Five Moves Ahead",
+          "slug": "five-moves-ahead",
+        },
+        {
+          "name": "Fixated",
+          "slug": "fixated",
+        },
+        {
+          "name": "Flow State",
+          "slug": "flow-state",
+        },
+        {
+          "name": "For the People",
+          "slug": "for-the-people",
+        },
+        {
+          "name": "Head On",
+          "slug": "head-on",
+        },
+        {
+          "name": "Inner Strength",
+          "slug": "inner-strength",
+        },
+        {
+          "name": "Iron Will",
+          "slug": "iron-will",
+        },
+        {
+          "name": "Leader",
+          "slug": "leader",
+        },
+        {
+          "name": "Light-Footed",
+          "slug": "light-footed",
+        },
+        {
+          "name": "Lithe",
+          "slug": "lithe",
+        },
+        {
+          "name": "Lucky Star",
+          "slug": "lucky-star",
+        },
+        {
+          "name": "Made for This",
+          "slug": "made-for-this",
+        },
+        {
+          "name": "No Mither",
+          "slug": "no-mither",
+        },
+        {
+          "name": "Overcome",
+          "slug": "overcome",
+        },
+        {
+          "name": "Plot Twist",
+          "slug": "plot-twist",
+        },
+        {
+          "name": "Quick and Quiet",
+          "slug": "quick-and-quiet",
+        },
+        {
+          "name": "Second Wind",
+          "slug": "second-wind",
+        },
+        {
+          "name": "Self-Care",
+          "slug": "self-care",
+        },
+        {
+          "name": "Smash Hit",
+          "slug": "smash-hit",
+        },
+        {
+          "name": "Sprint Burst",
+          "slug": "sprint-burst",
+        },
+        {
+          "name": "Tenacity",
+          "slug": "tenacity",
+        },
+        {
+          "name": "Unbreakable",
+          "slug": "unbreakable",
+        },
+        {
+          "name": "Urban Evasion",
+          "slug": "urban-evasion",
+        },
+        {
+          "name": "Visionary",
+          "slug": "visionary",
+        },
+        {
+          "name": "We'll Make It",
+          "slug": "we-ll-make-it",
+        },
+        {
+          "name": "Will to Live",
+          "slug": "will-to-live",
+        },
+        {
+          "name": "Windows of Opportunity",
+          "slug": "windows-of-opportunity",
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Blight",
+      "slug": "the-blight",
+    },
+    "kind": "survivor-perks",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
 }
 `;
 
@@ -269,6 +2784,8 @@ exports[`golden regression > perks-blight 1`] = `
 }
 `;
 
+exports[`golden regression > perks-exhaustion-unsupported > metadata 1`] = `{}`;
+
 exports[`golden regression > perks-exhaustion-unsupported 1`] = `
 {
   "assetsRef": null,
@@ -284,6 +2801,803 @@ exports[`golden regression > perks-exhaustion-unsupported 1`] = `
   "tool": "balancing-sheet-generator",
   "version": "test",
   "warnings": [],
+}
+`;
+
+exports[`golden regression > perks-the-trapper > metadata 1`] = `
+{
+  "The-Trapper-killer-perks.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBDLeague",
+    "content": {
+      "limits": {
+        "combo": [
+          {
+            "perks": [
+              {
+                "name": "Scourge Hook: Pain Resonance",
+                "slug": "scourge-hook-pain-resonance",
+              },
+              {
+                "name": "Pop Goes the Weasel",
+                "slug": "pop-goes-the-weasel",
+              },
+            ],
+            "scope": "build",
+          },
+        ],
+        "duplicate": [],
+        "pick": [
+          {
+            "max": 2,
+            "perks": [
+              {
+                "name": "Pop Goes the Weasel",
+                "slug": "pop-goes-the-weasel",
+              },
+              {
+                "name": "Corrupt Intervention",
+                "slug": "corrupt-intervention",
+              },
+              {
+                "name": "Overcharge",
+                "slug": "overcharge",
+              },
+              {
+                "name": "Eruption",
+                "slug": "eruption",
+              },
+            ],
+            "scope": "build",
+          },
+        ],
+      },
+      "perks": [
+        {
+          "name": "A Nurse's Calling",
+          "slug": "a-nurse-s-calling",
+        },
+        {
+          "name": "Agitation",
+          "slug": "agitation",
+        },
+        {
+          "name": "Alien Instinct",
+          "slug": "alien-instinct",
+        },
+        {
+          "name": "All-Shaking Thunder",
+          "slug": "all-shaking-thunder",
+        },
+        {
+          "name": "Awakened Awareness",
+          "slug": "awakened-awareness",
+        },
+        {
+          "name": "Barbecue & Chili",
+          "slug": "barbecue-chili",
+        },
+        {
+          "name": "Batteries Included",
+          "slug": "batteries-included",
+        },
+        {
+          "name": "Beast of Prey",
+          "slug": "beast-of-prey",
+        },
+        {
+          "name": "Bitter Murmur",
+          "slug": "bitter-murmur",
+        },
+        {
+          "name": "Blood Echo",
+          "slug": "blood-echo",
+        },
+        {
+          "name": "Blood Warden",
+          "slug": "blood-warden",
+        },
+        {
+          "name": "Bloodhound",
+          "slug": "bloodhound",
+        },
+        {
+          "name": "Brutal Strength",
+          "slug": "brutal-strength",
+        },
+        {
+          "name": "Call of Brine",
+          "slug": "call-of-brine",
+        },
+        {
+          "name": "Corrupt Intervention",
+          "slug": "corrupt-intervention",
+        },
+        {
+          "name": "Coulrophobia",
+          "slug": "coulrophobia",
+        },
+        {
+          "name": "Coup de Grace",
+          "slug": "coup-de-grace",
+        },
+        {
+          "name": "Cruel Limits",
+          "slug": "cruel-limits",
+        },
+        {
+          "name": "Cull the Weak",
+          "slug": "cull-the-weak",
+        },
+        {
+          "name": "Dark Arrogance",
+          "slug": "dark-arrogance",
+        },
+        {
+          "name": "Dark Devotion",
+          "slug": "dark-devotion",
+        },
+        {
+          "name": "Darkness Revealed",
+          "slug": "darkness-revealed",
+        },
+        {
+          "name": "Deathbound",
+          "slug": "deathbound",
+        },
+        {
+          "name": "Deerstalker",
+          "slug": "deerstalker",
+        },
+        {
+          "name": "Discordance",
+          "slug": "discordance",
+        },
+        {
+          "name": "Dissolution",
+          "slug": "dissolution",
+        },
+        {
+          "name": "Distressing",
+          "slug": "distressing",
+        },
+        {
+          "name": "Dominance",
+          "slug": "dominance",
+        },
+        {
+          "name": "Dragon's Grip",
+          "slug": "dragon-s-grip",
+        },
+        {
+          "name": "Enduring",
+          "slug": "enduring",
+        },
+        {
+          "name": "Eruption",
+          "slug": "eruption",
+        },
+        {
+          "name": "Fire Up",
+          "slug": "fire-up",
+        },
+        {
+          "name": "Forced Hesitation",
+          "slug": "forced-hesitation",
+        },
+        {
+          "name": "Forced Penance",
+          "slug": "forced-penance",
+        },
+        {
+          "name": "Forever Entwined",
+          "slug": "forever-entwined",
+        },
+        {
+          "name": "Franklin's Demise",
+          "slug": "franklin-s-demise",
+        },
+        {
+          "name": "Friends 'til the End",
+          "slug": "friends-til-the-end",
+        },
+        {
+          "name": "Furtive Chase",
+          "slug": "furtive-chase",
+        },
+        {
+          "name": "Game Afoot",
+          "slug": "game-afoot",
+        },
+        {
+          "name": "Gearhead",
+          "slug": "gearhead",
+        },
+        {
+          "name": "Genetic Limits",
+          "slug": "genetic-limits",
+        },
+        {
+          "name": "Grim Embrace",
+          "slug": "grim-embrace",
+        },
+        {
+          "name": "Haywire",
+          "slug": "haywire",
+        },
+        {
+          "name": "Help Wanted",
+          "slug": "help-wanted",
+        },
+        {
+          "name": "Hex: Blood Favor",
+          "slug": "hex-blood-favor",
+        },
+        {
+          "name": "Hex: Crowd Control",
+          "slug": "hex-crowd-control",
+        },
+        {
+          "name": "Hex: Devour Hope",
+          "slug": "hex-devour-hope",
+        },
+        {
+          "name": "Hex: Face the Darkness",
+          "slug": "hex-face-the-darkness",
+        },
+        {
+          "name": "Hex: Fortune's Fool",
+          "slug": "hex-fortune-s-fool",
+        },
+        {
+          "name": "Hex: Haunted Grounds",
+          "slug": "hex-haunted-grounds",
+        },
+        {
+          "name": "Hex: Hive Mind",
+          "slug": "hex-hive-mind",
+        },
+        {
+          "name": "Hex: Huntress Lullaby",
+          "slug": "hex-huntress-lullaby",
+        },
+        {
+          "name": "Hex: No one Escapes Death",
+          "slug": "hex-no-one-escapes-death",
+        },
+        {
+          "name": "Hex: Nothing but Misery",
+          "slug": "hex-nothing-but-misery",
+        },
+        {
+          "name": "Hex: Overture of Doom",
+          "slug": "hex-overture-of-doom",
+        },
+        {
+          "name": "Hex: Pentimento",
+          "slug": "hex-pentimento",
+        },
+        {
+          "name": "Hex: Retribution",
+          "slug": "hex-retribution",
+        },
+        {
+          "name": "Hex: Ruin",
+          "slug": "hex-ruin",
+        },
+        {
+          "name": "Hex: Scared To Death",
+          "slug": "hex-scared-to-death",
+        },
+        {
+          "name": "Hex: The Third Seal",
+          "slug": "hex-the-third-seal",
+        },
+        {
+          "name": "Hex: Thrill of the Hunt",
+          "slug": "hex-thrill-of-the-hunt",
+        },
+        {
+          "name": "Hex: Two can Play",
+          "slug": "hex-two-can-play",
+        },
+        {
+          "name": "Hex: Undying",
+          "slug": "hex-undying",
+        },
+        {
+          "name": "Hex: Wretched Fate",
+          "slug": "hex-wretched-fate",
+        },
+        {
+          "name": "Hoarder",
+          "slug": "hoarder",
+        },
+        {
+          "name": "Hubris",
+          "slug": "hubris",
+        },
+        {
+          "name": "Human Greed",
+          "slug": "human-greed",
+        },
+        {
+          "name": "Hysteria",
+          "slug": "hysteria",
+        },
+        {
+          "name": "I'm All Ears",
+          "slug": "i-m-all-ears",
+        },
+        {
+          "name": "Infectious Fright",
+          "slug": "infectious-fright",
+        },
+        {
+          "name": "Insidious",
+          "slug": "insidious",
+        },
+        {
+          "name": "Iron Grasp",
+          "slug": "iron-grasp",
+        },
+        {
+          "name": "Iron Maiden",
+          "slug": "iron-maiden",
+        },
+        {
+          "name": "Keep Them Waiting",
+          "slug": "keep-them-waiting",
+        },
+        {
+          "name": "Knockout",
+          "slug": "knockout",
+        },
+        {
+          "name": "Languid Touch",
+          "slug": "languid-touch",
+        },
+        {
+          "name": "Lethal Pursuer",
+          "slug": "lethal-pursuer",
+        },
+        {
+          "name": "Leverage",
+          "slug": "leverage",
+        },
+        {
+          "name": "Lightborn",
+          "slug": "lightborn",
+        },
+        {
+          "name": "Machine Learning",
+          "slug": "machine-learning",
+        },
+        {
+          "name": "Mad Grit",
+          "slug": "mad-grit",
+        },
+        {
+          "name": "Make Your Choice",
+          "slug": "make-your-choice",
+        },
+        {
+          "name": "Merciless Storm",
+          "slug": "merciless-storm",
+        },
+        {
+          "name": "Mindbreaker",
+          "slug": "mindbreaker",
+        },
+        {
+          "name": "Monitor and Abuse",
+          "slug": "monitor-and-abuse",
+        },
+        {
+          "name": "Nemesis",
+          "slug": "nemesis",
+        },
+        {
+          "name": "No Holds Barred",
+          "slug": "no-holds-barred",
+        },
+        {
+          "name": "No Quarter",
+          "slug": "no-quarter",
+        },
+        {
+          "name": "No Way Out",
+          "slug": "no-way-out",
+        },
+        {
+          "name": "None Are Free",
+          "slug": "none-are-free",
+        },
+        {
+          "name": "Nowhere to Hide",
+          "slug": "nowhere-to-hide",
+        },
+        {
+          "name": "Oppression",
+          "slug": "oppression",
+        },
+        {
+          "name": "Overcharge",
+          "slug": "overcharge",
+        },
+        {
+          "name": "Overwhelming Presence",
+          "slug": "overwhelming-presence",
+        },
+        {
+          "name": "Phantom Fear",
+          "slug": "phantom-fear",
+        },
+        {
+          "name": "Pop Goes the Weasel",
+          "slug": "pop-goes-the-weasel",
+        },
+        {
+          "name": "Predator",
+          "slug": "predator",
+        },
+        {
+          "name": "Rampage",
+          "slug": "rampage",
+        },
+        {
+          "name": "Rancor",
+          "slug": "rancor",
+        },
+        {
+          "name": "Rapid Brutality",
+          "slug": "rapid-brutality",
+        },
+        {
+          "name": "Ravenous",
+          "slug": "ravenous",
+        },
+        {
+          "name": "Remember Me",
+          "slug": "remember-me",
+        },
+        {
+          "name": "Scourge Hook: Floods of Rage",
+          "slug": "scourge-hook-floods-of-rage",
+        },
+        {
+          "name": "Scourge Hook: Hangman's Trick",
+          "slug": "scourge-hook-hangman-s-trick",
+        },
+        {
+          "name": "Scourge Hook: Jagged Compass",
+          "slug": "scourge-hook-jagged-compass",
+        },
+        {
+          "name": "Scourge Hook: Pain Resonance",
+          "slug": "scourge-hook-pain-resonance",
+        },
+        {
+          "name": "Scourge Hook: Weeping Wounds",
+          "slug": "scourge-hook-weeping-wounds",
+        },
+        {
+          "name": "Secret Project",
+          "slug": "secret-project",
+        },
+        {
+          "name": "See How They Run",
+          "slug": "see-how-they-run",
+        },
+        {
+          "name": "Septic Touch",
+          "slug": "septic-touch",
+        },
+        {
+          "name": "Shadowborn",
+          "slug": "shadowborn",
+        },
+        {
+          "name": "Shattered Hope",
+          "slug": "shattered-hope",
+        },
+        {
+          "name": "Silent Shadow",
+          "slug": "silent-shadow",
+        },
+        {
+          "name": "Sloppy Butcher",
+          "slug": "sloppy-butcher",
+        },
+        {
+          "name": "Spies from the Shadows",
+          "slug": "spies-from-the-shadows",
+        },
+        {
+          "name": "Spirit Fury",
+          "slug": "spirit-fury",
+        },
+        {
+          "name": "Stridor",
+          "slug": "stridor",
+        },
+        {
+          "name": "Superior Anatomy",
+          "slug": "superior-anatomy",
+        },
+        {
+          "name": "Surge",
+          "slug": "surge",
+        },
+        {
+          "name": "Surveillance",
+          "slug": "surveillance",
+        },
+        {
+          "name": "Terminus",
+          "slug": "terminus",
+        },
+        {
+          "name": "Territorial Imperative",
+          "slug": "territorial-imperative",
+        },
+        {
+          "name": "Thanatophobia",
+          "slug": "thanatophobia",
+        },
+        {
+          "name": "Thrilling Tremors",
+          "slug": "thrilling-tremors",
+        },
+        {
+          "name": "THWACK!",
+          "slug": "thwack",
+        },
+        {
+          "name": "Tinkerer",
+          "slug": "tinkerer",
+        },
+        {
+          "name": "Trail of Torment",
+          "slug": "trail-of-torment",
+        },
+        {
+          "name": "Turn Back the Clock",
+          "slug": "turn-back-the-clock",
+        },
+        {
+          "name": "Ultimate Weapon",
+          "slug": "ultimate-weapon",
+        },
+        {
+          "name": "Unbound",
+          "slug": "unbound",
+        },
+        {
+          "name": "Undone",
+          "slug": "undone",
+        },
+        {
+          "name": "Unforeseen",
+          "slug": "unforeseen",
+        },
+        {
+          "name": "Unnerving Presence",
+          "slug": "unnerving-presence",
+        },
+        {
+          "name": "Unrelenting",
+          "slug": "unrelenting",
+        },
+        {
+          "name": "Wandering Eye",
+          "slug": "wandering-eye",
+        },
+        {
+          "name": "Weave Attunement",
+          "slug": "weave-attunement",
+        },
+        {
+          "name": "Whispers",
+          "slug": "whispers",
+        },
+        {
+          "name": "Zanshin Tactics",
+          "slug": "zanshin-tactics",
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Trapper",
+      "slug": "the-trapper",
+    },
+    "kind": "killer-perks",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+  "The-Trapper-survivor-perks.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "DBDLeague",
+    "content": {
+      "limits": {
+        "combo": [
+          {
+            "perks": [
+              {
+                "name": "Prove Thyself",
+                "slug": "prove-thyself",
+              },
+              {
+                "name": "Botany Knowledge",
+                "slug": "botany-knowledge",
+              },
+            ],
+            "scope": "survivor",
+          },
+          {
+            "perks": [
+              {
+                "name": "Bond",
+                "slug": "bond",
+              },
+              {
+                "name": "Kindred",
+                "slug": "kindred",
+              },
+            ],
+            "scope": "duo",
+          },
+          {
+            "perks": [
+              {
+                "name": "Adrenaline",
+                "slug": "adrenaline",
+              },
+              {
+                "name": "Sprint Burst",
+                "slug": "sprint-burst",
+              },
+            ],
+            "scope": "team",
+          },
+        ],
+        "duplicate": [
+          {
+            "max": 1,
+            "perks": null,
+            "scope": "duo",
+          },
+          {
+            "max": 2,
+            "perks": [
+              {
+                "name": "Self-Care",
+                "slug": "self-care",
+              },
+              {
+                "name": "Botany Knowledge",
+                "slug": "botany-knowledge",
+              },
+            ],
+            "scope": "team",
+          },
+        ],
+        "pick": [
+          {
+            "max": 1,
+            "perks": [
+              {
+                "name": "Sprint Burst",
+                "slug": "sprint-burst",
+              },
+              {
+                "name": "Lithe",
+                "slug": "lithe",
+              },
+              {
+                "name": "Balanced Landing",
+                "slug": "balanced-landing",
+              },
+            ],
+            "scope": "duo",
+          },
+        ],
+      },
+      "perks": [
+        {
+          "name": "Adrenaline",
+          "slug": "adrenaline",
+        },
+        {
+          "name": "Balanced Landing",
+          "slug": "balanced-landing",
+        },
+        {
+          "name": "Bond",
+          "slug": "bond",
+        },
+        {
+          "name": "Borrowed Time",
+          "slug": "borrowed-time",
+        },
+        {
+          "name": "Botany Knowledge",
+          "slug": "botany-knowledge",
+        },
+        {
+          "name": "Inner Strength",
+          "slug": "inner-strength",
+        },
+        {
+          "name": "Kindred",
+          "slug": "kindred",
+        },
+        {
+          "name": "Lithe",
+          "slug": "lithe",
+        },
+        {
+          "name": "Prove Thyself",
+          "slug": "prove-thyself",
+        },
+        {
+          "name": "Resilience",
+          "slug": "resilience",
+        },
+        {
+          "name": "Self-Care",
+          "slug": "self-care",
+        },
+        {
+          "name": "Solidarity",
+          "slug": "solidarity",
+        },
+        {
+          "name": "Sprint Burst",
+          "slug": "sprint-burst",
+        },
+        {
+          "name": "Unbreakable",
+          "slug": "unbreakable",
+        },
+        {
+          "name": "We'll Make It",
+          "slug": "we-ll-make-it",
+        },
+        {
+          "name": "Windows of Opportunity",
+          "slug": "windows-of-opportunity",
+        },
+      ],
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Trapper",
+      "slug": "the-trapper",
+    },
+    "kind": "survivor-perks",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
 }
 `;
 

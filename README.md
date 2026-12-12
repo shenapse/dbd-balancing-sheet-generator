@@ -7,6 +7,8 @@ Generates Dead by Daylight balancing sheets as PNGs from YAML files:
 - **items**: allowed survivor items and their add-ons
 - **builds**: concrete killer/survivor builds, optionally checked against an allow-list
 
+Each PNG also carries machine-readable data about what it shows (see [Sheet metadata](#sheet-metadata)).
+
 It is a TypeScript tool distributed only as a Docker image
 (`ghcr.io/shenapse/dbd-balancing-sheet-generator`). Game data and icons come from
 [shenapse/dbd-assets](https://github.com/shenapse/dbd-assets), pinned by commit and baked into
@@ -40,6 +42,7 @@ dbd-sheet <command> [files...] [options]
   addons  <allowlist.yaml...>   power add-on sheets             docs/addons.md
   items   <allowlist.yaml...>   item / item add-on sheets       docs/items.md
   builds  <builds.yaml...>      build sheets                    docs/builds.md
+  inspect <sheet.png...>        sheet metadata (JSON)           docs/metadata.md
   version                       print tool version and dbd-assets ref
 
 Options:
@@ -105,6 +108,21 @@ second write; use separate runs or different `--out` directories.
 
 `--columns` applies to `perks` and `addons` only; `items` and `builds` reject it with an error.
 
+## Sheet metadata
+
+Every PNG carries a JSON document (a PNG `iTXt` chunk, keyword `dbd-sheet`) describing the sheet
+and its generator: the sheet kind, killer and balancing label, the entities it shows (slugs and
+names, in sheet order), and the tool version/revision and dbd-assets commit that drew it. It holds
+nothing about the input files and nothing from the environment (no paths or user names), so
+checking a sheet against its input is up to the consumer. Read it with any PNG library, or:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" \
+  ghcr.io/shenapse/dbd-balancing-sheet-generator:main inspect out/The-Trapper-killer-perks.png
+```
+
+Schema and field reference: [docs/metadata.md](docs/metadata.md).
+
 ## Name resolution
 
 Names in YAML (killers, perks, add-ons, items, offerings) are matched against the dbd-assets
@@ -131,7 +149,7 @@ the walk reaches it. See [docs/perks.md](docs/perks.md#universe-files) and
 
 `dbd-assets.ref` holds the dbd-assets commit SHA baked into the image. At build time the image
 fetches exactly that commit, keeps `data/` and `images/`, and writes the SHA to
-`/opt/dbd-assets/.ref`. The SHA is reported by:
+`/opt/dbd-assets/.ref` (and the repository URL to `.source`, for the sheet metadata). The SHA is reported by:
 
 ```bash
 docker run --rm ghcr.io/shenapse/dbd-balancing-sheet-generator:main version
@@ -196,6 +214,8 @@ output:
 - **PNGs**: pixel by pixel against `test/golden/<case>/`.
 - **JSON summaries**: outputs, warnings, violations and errors, against
   `test/__snapshots__/regression.test.ts.snap`.
+- **Sheet metadata**: the JSON embedded in each PNG, against the same snapshot file. It is also
+  checked to contain no path of the machine that ran the tool.
 
 On a mismatch, the failing case's PNGs and a diff image (mismatching pixels in red) are kept in
 `output-regression/<case>/`. CI uploads that folder as an artifact. If the change is intended,
@@ -228,6 +248,6 @@ the sheets to be reproducible.
 
 Per-command YAML schemas, selectors, limits and outputs: [docs/perks.md](docs/perks.md),
 [docs/addons.md](docs/addons.md), [docs/items.md](docs/items.md),
-[docs/builds.md](docs/builds.md).
+[docs/builds.md](docs/builds.md). Data embedded in the sheets: [docs/metadata.md](docs/metadata.md).
 
 Sample inputs and the sheets each command renders from them: [examples/](examples/README.md).

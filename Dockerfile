@@ -12,6 +12,8 @@ RUN npm run build && npm prune --omit=dev
 # ---- assets: fetch the pinned dbd-assets commit (data/ + images/ only) ----
 FROM node:24-bookworm-slim AS assets
 ARG DBD_ASSETS_REF
+# Public repository URL; also recorded in each sheet's metadata (via .source).
+ARG DBD_ASSETS_REPOSITORY=https://github.com/shenapse/dbd-assets
 RUN if [ -z "$DBD_ASSETS_REF" ]; then \
       echo "ERROR: build-arg DBD_ASSETS_REF is required (e.g. --build-arg DBD_ASSETS_REF=\$(cat dbd-assets.ref))" >&2; \
       exit 1; \
@@ -21,12 +23,13 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 RUN git init -q . \
- && git remote add origin https://github.com/shenapse/dbd-assets \
+ && git remote add origin "$DBD_ASSETS_REPOSITORY" \
  && git fetch --depth 1 origin "$DBD_ASSETS_REF" \
  && git checkout -q FETCH_HEAD \
  && mkdir -p /opt/dbd-assets \
  && cp -r data images /opt/dbd-assets/ \
  && printf '%s\n' "$DBD_ASSETS_REF" > /opt/dbd-assets/.ref \
+ && printf '%s\n' "$DBD_ASSETS_REPOSITORY" > /opt/dbd-assets/.source \
  && chmod -R a+rX /opt/dbd-assets
 
 # ---- runtime ----
@@ -44,6 +47,7 @@ LABEL org.opencontainers.image.source="https://github.com/shenapse/dbd-balancing
       io.github.shenapse.dbd-assets.ref="${DBD_ASSETS_REF}"
 ENV DBD_ASSETS_ROOT=/opt/dbd-assets \
     BSG_VERSION=${VERSION} \
+    BSG_REVISION=${GIT_SHA} \
     NODE_ENV=production
 WORKDIR /app
 COPY --from=build /build/dist ./dist

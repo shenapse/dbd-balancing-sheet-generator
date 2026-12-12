@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { now } from '../clock.js';
 import { SheetError } from '../errors.js';
+import { perkSheetMetadata, type RunInfo } from '../metadata.js';
 import { DEFAULT_COLUMNS, perkSheetPath, renderIconSheet, renderSheet } from '../render/perk-sheet.js';
 import { loadPerkAllowlist } from '../rules/perk-allowlist.js';
 import type { RunCommand } from './types.js';
@@ -14,7 +15,8 @@ export const run: RunCommand = async (opts, ctx) => {
   if (opts.files.length === 0) throw new SheetError('perks: no input files given.\n\nUsage: dbd-sheet perks <allowlist.yaml...> [options]');
   const { reporter, catalog, assetsRoot } = ctx;
   const columns = opts.columns ?? DEFAULT_COLUMNS;
-  const dateLabel = now().toISOString().slice(0, 10);
+  const runInfo: RunInfo = { generator: ctx.generator, now: now() };
+  const dateLabel = runInfo.now.toISOString().slice(0, 10);
   const outDir = path.resolve(opts.out);
 
   for (const input of opts.files) {
@@ -37,6 +39,8 @@ export const run: RunCommand = async (opts, ctx) => {
     if (opts.iconsOnly) {
       for (const s of sides) reporter.claim(input, perkSheetPath(outDir, killerSlug, s.side, true));
     }
+    const metadata = (s: (typeof sides)[number], iconsOnly: boolean) =>
+      perkSheetMetadata(runInfo, { side: s.side, killer: al.killer, balancing: al.balancing, perks: s.perks, limits: s.limits, iconsOnly });
     for (const s of sides) {
       const out = await renderSheet(env, {
         killer: al.killer,
@@ -48,12 +52,20 @@ export const run: RunCommand = async (opts, ctx) => {
         balancing: al.balancing,
         dateLabel,
         limits: s.limits,
+        metadata: metadata(s, false),
       });
       reporter.output(input, out);
     }
     if (opts.iconsOnly) {
       for (const s of sides) {
-        const out = await renderIconSheet(env, { perks: s.perks, side: s.side, columns, outDir, killerSlug });
+        const out = await renderIconSheet(env, {
+          perks: s.perks,
+          side: s.side,
+          columns,
+          outDir,
+          killerSlug,
+          metadata: metadata(s, true),
+        });
         if (out) reporter.output(input, out);
         else reporter.log(`skipped ${s.side} icons (no allowed perks)`);
       }

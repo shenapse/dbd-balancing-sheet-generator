@@ -3,8 +3,9 @@
  * with what the tool produced when the goldens were last accepted.
  *
  * - PNGs are compared pixel by pixel with test/golden/<case>/*.png.
- * - The JSON summary (outputs, warnings, violations, error) is compared with
- *   test/__snapshots__/regression.test.ts.snap.
+ * - The JSON summary (outputs, warnings, violations, error) and the metadata embedded in each PNG
+ *   are compared with test/__snapshots__/regression.test.ts.snap. The metadata is also checked to
+ *   hold no path of the machine that ran the tool.
  *
  * The clock is frozen so the dates printed on the sheets are stable, and the goldens are only
  * valid for the dbd-assets commit in dbd-assets.ref. After an intended change, re-accept with
@@ -18,6 +19,7 @@
  */
 import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createCanvas, loadImage, type Image } from '@napi-rs/canvas';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -28,7 +30,9 @@ import { run as items } from '../src/commands/items.js';
 import { run as perks } from '../src/commands/perks.js';
 import type { RunCommand } from '../src/commands/types.js';
 import { SheetError } from '../src/errors.js';
+import { readMetadata, TOOL_NAME, TOOL_REPOSITORY, type GeneratorInfo } from '../src/metadata.js';
 import { Reporter } from '../src/report.js';
+import { generator as TEST_GENERATOR } from './generator.js';
 
 const REPO = path.resolve(import.meta.dirname, '..');
 const GOLDEN_DIR = path.join(REPO, 'test/golden');
@@ -107,7 +111,7 @@ async function runCaseInProcess(c: Case, out: string): Promise<unknown> {
         strict: false,
         ...(c.rules ? { rules: c.rules } : {}),
       },
-      { catalog: cat, assetsRoot: root, reporter },
+      { catalog: cat, assetsRoot: root, reporter, generator: TEST_GENERATOR },
     );
   } catch (e) {
     if (!(e instanceof SheetError)) throw e;
@@ -142,6 +146,35 @@ function runCaseInImage(image: string, c: Case, out: string): unknown {
   expect(summary.assetsRef, 'image was built against a different dbd-assets commit than dbd-assets.ref').toBe(PINNED_REF);
   // The source run has no real version or ref; align them so both runs share one snapshot.
   return normalize({ ...summary, version: 'test', assetsRef: null }, `${CONTAINER_REPO}/${outRel}`, CONTAINER_REPO, '/');
+}
+
+/** dbd-assets repository the image bakes in (Dockerfile). */
+const IMAGE_ASSETS_REPOSITORY = 'https://github.com/shenapse/dbd-assets';
+
+/**
+ * Metadata embedded in each PNG of `out`, by file name. Image runs carry real generator info:
+ * it is checked here and then replaced with the source run's fixed values, so both runs share
+ * one snapshot.
+ */
+function sheetMetadata(out: string): Record<string, unknown> {
+  const result: Record<string, unknown> = {};
+  for (const f of listPngs(out)) {
+    const meta = readMetadata(fs.readFileSync(path.join(out, f))) as (GeneratorInfo & Record<string, unknown>) | null;
+    expect(meta, `${f} carries no metadata`).not.toBeNull();
+    const text = JSON.stringify(meta);
+    for (const p of [REPO, out, CONTAINER_REPO + '/', os.homedir()]) {
+      expect(text.includes(p), `${f} metadata contains the path ${p}`).toBe(false);
+    }
+    if (IMAGE) {
+      expect(meta!.tool).toMatchObject({ name: TOOL_NAME, repository: TOOL_REPOSITORY });
+      expect(meta!.tool.revision === null || /^[0-9a-f]{40}$/.test(meta!.tool.revision)).toBe(true);
+      expect(meta!.assets).toEqual({ repository: IMAGE_ASSETS_REPOSITORY, ref: PINNED_REF });
+      meta!.tool = TEST_GENERATOR.tool;
+      meta!.assets = TEST_GENERATOR.assets;
+    }
+    result[f] = meta;
+  }
+  return result;
 }
 
 const runCase = (c: Case, out: string): Promise<unknown> =>
@@ -223,6 +256,7 @@ describe('golden regression', () => {
     const out = path.join(ACTUAL_DIR, c.name);
     fs.rmSync(out, { recursive: true, force: true });
     expect(await runCase(c, out)).toMatchSnapshot();
+    expect(sheetMetadata(out)).toMatchSnapshot('metadata');
 
     const golden = path.join(GOLDEN_DIR, c.name);
     const actual = listPngs(out);

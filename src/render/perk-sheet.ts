@@ -2,6 +2,7 @@ import path from 'node:path';
 import { createCanvas, type Image, type SKRSContext2D } from '@napi-rs/canvas';
 import type { Killer, Perk, Side } from '../assets/catalog.js';
 import { killerPortraitPath, perkImagePath } from '../assets/images.js';
+import type { SheetMetadata } from '../metadata.js';
 import {
   comboGroupRuleText,
   pickRuleText,
@@ -190,6 +191,8 @@ export interface RenderSheetArgs {
   /** `YYYY-MM-DD` shown as "Generated:". */
   dateLabel: string;
   limits: LimitBuckets;
+  /** Embedded in the PNG. */
+  metadata: SheetMetadata;
 }
 
 const sideLabelOf = (side: Side): string => (side === 'killer' ? 'Allowed Killer Perks' : 'Allowed Survivor Perks');
@@ -287,7 +290,7 @@ export async function renderSheet(env: PerkSheetEnv, a: RenderSheetArgs): Promis
   }
 
   const outFile = perkSheetPath(a.outDir, a.killerSlug, side);
-  await savePng(canvas, outFile);
+  await savePng(canvas, outFile, a.metadata);
   return outFile;
 }
 
@@ -298,6 +301,8 @@ export interface RenderIconSheetArgs {
   columns: number;
   outDir: string;
   killerSlug: string;
+  /** Embedded in the PNG. */
+  metadata: SheetMetadata;
 }
 
 /**
@@ -318,6 +323,6 @@ export async function renderIconSheet(env: PerkSheetEnv, a: RenderIconSheetArgs)
   const images = await loadPerkImages(env, perks);
   drawIconGrid(ctx, perks.map((p) => images.get(p.slug) ?? null), { columns, icon: ICON, gap: GAP, placeholder: false });
   const outFile = perkSheetPath(a.outDir, a.killerSlug, side, true);
-  await savePng(canvas, outFile);
+  await savePng(canvas, outFile, a.metadata);
   return outFile;
 }

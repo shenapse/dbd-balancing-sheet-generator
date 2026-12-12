@@ -8,7 +8,7 @@ import { Reporter } from '../src/report.js';
 import { renderIconSheet, renderSheet, rowSlots } from '../src/render/build-sheet.js';
 import { outputFilename, parseBuildFile, loadBuildFile } from '../src/rules/build-file.js';
 import { loadRulesContext, validateModel, VIOLATION_KIND_ORDER, joinWithAnd } from '../src/rules/build-rules.js';
-import { cat, root } from './helpers.js';
+import { cat, generator, root } from './helpers.js';
 
 const killerFile = path.resolve('test/fixtures/builds/the-trapper-killer.yaml');
 const survivorFile = path.resolve('test/fixtures/builds/the-trapper-survivors.yaml');
@@ -213,7 +213,7 @@ describe('builds command', () => {
     const reporter = newReporter();
     await run(
       { files: [killerFile, survivorFile], out, rules: rulesFile, iconsOnly: true, json: false, strict: false },
-      { catalog: cat, assetsRoot: root, reporter },
+      { catalog: cat, assetsRoot: root, reporter, generator },
     );
     expect(fs.readdirSync(out).sort()).toEqual([
       'The-Trapper-killer-builds-icons.png',
@@ -231,7 +231,7 @@ describe('builds command', () => {
     const reporter = newReporter();
     await run(
       { files: [killerFile], out, iconsOnly: false, json: false, strict: true },
-      { catalog: cat, assetsRoot: root, reporter },
+      { catalog: cat, assetsRoot: root, reporter, generator },
     );
     expect(reporter.hasViolations).toBe(false);
     expect(reporter.files[0]!.violations).toBeUndefined();
@@ -239,7 +239,7 @@ describe('builds command', () => {
 
   it('errors without input files', async () => {
     await expect(
-      run({ files: [], out: '/tmp/x', iconsOnly: false, json: false, strict: false }, { catalog: cat, assetsRoot: root, reporter: newReporter() }),
+      run({ files: [], out: '/tmp/x', iconsOnly: false, json: false, strict: false }, { catalog: cat, assetsRoot: root, reporter: newReporter(), generator }),
     ).rejects.toThrow(SheetError);
   });
 });

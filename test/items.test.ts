@@ -9,7 +9,7 @@ import { buildItemGroups, computeBodyLayout, computeIconBodyLayout } from '../sr
 import { parseItemAllowList, resolveItemAllowList } from '../src/rules/item-allowlist.js';
 import { itemDuplicateRuleText, itemPickRuleText, parseItemLimits } from '../src/rules/item-limits.js';
 import { loadYamlFile } from '../src/rules/yaml.js';
-import { cat, root } from './helpers.js';
+import { cat, generator, root } from './helpers.js';
 
 const trapper = path.resolve('test/fixtures/items/the-trapper.yaml');
 const rules = path.resolve('test/fixtures/rules/the-trapper.yaml');
@@ -123,7 +123,7 @@ describe('item layout and command', () => {
   it('writes sheet and icons', async () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'items-'));
     const reporter = newReporter();
-    await run({ files: [trapper], out, iconsOnly: true, json: false, strict: false }, { catalog: cat, assetsRoot: root, reporter });
+    await run({ files: [trapper], out, iconsOnly: true, json: false, strict: false }, { catalog: cat, assetsRoot: root, reporter, generator });
     expect(reporter.files[0]!.outputs.map((p) => path.basename(p))).toEqual(['The-Trapper-items.png', 'The-Trapper-items-icons.png']);
     for (const p of reporter.files.flatMap((f) => f.outputs)) expect(fs.statSync(p).size).toBeGreaterThan(500);
     expect(reporter.files.flatMap((f) => f.warnings)).toEqual([]);
@@ -134,7 +134,7 @@ describe('item layout and command', () => {
     const reporter = newReporter();
     const f = path.join(out, 'e.yaml');
     fs.writeFileSync(f, 'killer: The Trapper\n');
-    await run({ files: [f], out, iconsOnly: true, json: false, strict: false }, { catalog: cat, assetsRoot: root, reporter });
+    await run({ files: [f], out, iconsOnly: true, json: false, strict: false }, { catalog: cat, assetsRoot: root, reporter, generator });
     expect(fs.existsSync(path.join(out, 'The-Trapper-items.png'))).toBe(true);
     expect(fs.existsSync(path.join(out, 'The-Trapper-items-icons.png'))).toBe(false);
   });
