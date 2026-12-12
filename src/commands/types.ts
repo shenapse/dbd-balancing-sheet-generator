@@ -1,4 +1,5 @@
 import type { Catalog } from '../assets/catalog.js';
+import type { GeneratorInfo } from '../metadata.js';
 import type { Reporter } from '../report.js';
 
 /** Parsed shared CLI flags. */
@@ -24,6 +25,8 @@ export interface CommandContext {
   /** Absolute dbd-assets root (pass to the *ImagePath helpers). */
   assetsRoot: string;
   reporter: Reporter;
+  /** Tool build and assets, embedded in every sheet's metadata. */
+  generator: GeneratorInfo;
 }
 
 /** Signature each src/commands/<name>.ts must export. */

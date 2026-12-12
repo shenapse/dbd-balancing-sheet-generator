@@ -4,6 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SheetError } from '../src/errors.js';
 import { findPerk, perkIndex, perkNameIndex } from '../src/match/lookup.js';
+import { perkSheetMetadata } from '../src/metadata.js';
 import { renderIconSheet, renderSheet } from '../src/render/perk-sheet.js';
 import { resolvePerkAllowlist, loadPerkAllowlist } from '../src/rules/perk-allowlist.js';
 import {
@@ -19,7 +20,7 @@ import {
 } from '../src/rules/perk-limits.js';
 import { matchSelector, resolveSide } from '../src/rules/perk-selectors.js';
 import { findUniversesDir, loadUniverseFile, resolveUniverseDecl } from '../src/rules/universe.js';
-import { cat, root } from './helpers.js';
+import { cat, root, runInfo } from './helpers.js';
 
 const FX = path.resolve('test/fixtures');
 const F = 'test.yaml';
@@ -289,14 +290,20 @@ describe('allow-list documents', () => {
     const al = loadPerkAllowlist(cat, y, { warn: noop });
     const { w, warn } = collect();
     const env = { assetsRoot: root, warn };
+    const metadata = (iconsOnly: boolean) => perkSheetMetadata(runInfo, {
+      side: 'survivor', killer: al.killer, balancing: al.balancing, perks: al.allowedSurvivor, limits: al.survivorBuckets, iconsOnly,
+    });
     const f = await renderSheet(env, {
       killer: al.killer, perks: al.allowedSurvivor, side: 'survivor', columns: 8, outDir: out,
       killerSlug: 'The-Trapper', balancing: al.balancing, dateLabel: '2026-01-01', limits: al.survivorBuckets,
+      metadata: metadata(false),
     });
     expect(path.basename(f)).toBe('The-Trapper-survivor-perks.png');
-    const icons = await renderIconSheet(env, { perks: al.allowedSurvivor, side: 'survivor', columns: 8, outDir: out, killerSlug: 'The-Trapper' });
+    const icons = await renderIconSheet(env, {
+      perks: al.allowedSurvivor, side: 'survivor', columns: 8, outDir: out, killerSlug: 'The-Trapper', metadata: metadata(true),
+    });
     expect(path.basename(icons!)).toBe('The-Trapper-survivor-perks-icons.png');
-    expect(await renderIconSheet(env, { perks: [], side: 'killer', columns: 8, outDir: out, killerSlug: 'x' })).toBeNull();
+    expect(await renderIconSheet(env, { perks: [], side: 'killer', columns: 8, outDir: out, killerSlug: 'x', metadata: metadata(true) })).toBeNull();
     expect(fs.statSync(f).size).toBeGreaterThan(5000);
     expect(w).toEqual([]);
     expect(killer('Pop Goes the Weasel')).toBeDefined();

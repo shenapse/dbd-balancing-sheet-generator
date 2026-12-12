@@ -1,5 +1,5 @@
 import { createCanvas, type Canvas } from '@napi-rs/canvas';
-import type { ItemAddon, ItemVariant, Killer } from '../assets/catalog.js';
+import type { Item, ItemAddon, ItemVariant, Killer } from '../assets/catalog.js';
 import { drawIconOrPlaceholder, itemAddonImagePath, itemVariantImagePath, killerPortraitPath } from '../assets/images.js';
 import type { ItemTypeSelection } from '../rules/item-allowlist.js';
 import {
@@ -37,6 +37,7 @@ const GROUP_GAP = 14;
 
 /** One item type with at least one allowed variant. */
 export interface ItemGroup {
+  item: Item;
   typeName: string;
   variants: ItemVariant[];
   addons: ItemAddon[];
@@ -47,7 +48,7 @@ export function buildItemGroups(types: ItemTypeSelection[]): ItemGroup[] {
   const groups: ItemGroup[] = [];
   for (const { item, variants, addons } of types) {
     if (variants.length === 0) continue;
-    groups.push({ typeName: item.name, variants, addons });
+    groups.push({ item, typeName: item.name, variants, addons });
   }
   return groups;
 }

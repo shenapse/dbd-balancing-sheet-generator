@@ -10,7 +10,7 @@ import { groupAddonsByRarity } from '../src/render/addon-sheet.js';
 import { matchSelector, parseAddonAllowList, resolveAddonAllowList } from '../src/rules/addon-allowlist.js';
 import { rarityToIndex } from '../src/rules/rarity.js';
 import { loadYamlFile } from '../src/rules/yaml.js';
-import { cat, root } from './helpers.js';
+import { cat, generator, root } from './helpers.js';
 
 const fx = (n: string) => path.resolve('test/fixtures/addons', n);
 const newReporter = () => new Reporter({ tool: 't', version: '0', assetsRef: null, command: 'addons' }, true);
@@ -83,7 +83,7 @@ describe('addons command', () => {
   it('writes sheet and icons, resolves alias-named killers', async () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'addons-'));
     const reporter = newReporter();
-    await run(opts([fx('alias-killer.yaml'), fx('the-trapper.yaml')], out, true), { catalog: cat, assetsRoot: root, reporter });
+    await run(opts([fx('alias-killer.yaml'), fx('the-trapper.yaml')], out, true), { catalog: cat, assetsRoot: root, reporter, generator });
     const cannibal = findKiller(cat, 'Bubba')!.name.replace(/\s+/g, '-');
     for (const f of [
       `${cannibal}-killer-addons.png`,
@@ -102,10 +102,10 @@ describe('addons command', () => {
     const reporter = newReporter();
     const f = path.join(out, 'empty.yaml');
     fs.writeFileSync(f, 'killer: The Trapper\naddons:\n  default: deny\n');
-    await run(opts([f], out, true), { catalog: cat, assetsRoot: root, reporter });
+    await run(opts([f], out, true), { catalog: cat, assetsRoot: root, reporter, generator });
     expect(fs.existsSync(path.join(out, 'The-Trapper-killer-addons.png'))).toBe(true);
     expect(fs.existsSync(path.join(out, 'The-Trapper-killer-addons-icons.png'))).toBe(false);
     fs.writeFileSync(f, 'killer: Nobody Real\n');
-    await expect(run(opts([f], out, false), { catalog: cat, assetsRoot: root, reporter })).rejects.toThrow(/Unknown killer/);
+    await expect(run(opts([f], out, false), { catalog: cat, assetsRoot: root, reporter, generator })).rejects.toThrow(/Unknown killer/);
   });
 });

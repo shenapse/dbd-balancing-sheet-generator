@@ -2,7 +2,8 @@ import path from 'node:path';
 import { now } from '../clock.js';
 import { SheetError } from '../errors.js';
 import { findKiller } from '../match/lookup.js';
-import { DEFAULT_COLUMNS, renderIconSheet, renderSheet } from '../render/addon-sheet.js';
+import { addonSheetMetadata, type RunInfo } from '../metadata.js';
+import { DEFAULT_COLUMNS, groupAddonsByRarity, renderIconSheet, renderSheet } from '../render/addon-sheet.js';
 import { savePng } from '../render/primitives.js';
 import { parseAddonAllowList, resolveAddonAllowList } from '../rules/addon-allowlist.js';
 import { loadYamlFile } from '../rules/yaml.js';
@@ -13,7 +14,8 @@ export const run: RunCommand = async (opts, ctx) => {
   if (opts.files.length === 0) throw new SheetError('addons: no input files given.');
   const { catalog, assetsRoot, reporter } = ctx;
   const columns = opts.columns ?? DEFAULT_COLUMNS;
-  const dateLabel = now().toISOString().slice(0, 10);
+  const runInfo: RunInfo = { generator: ctx.generator, now: now() };
+  const dateLabel = runInfo.now.toISOString().slice(0, 10);
   const outDir = path.resolve(opts.out);
 
   for (const input of opts.files) {
@@ -32,11 +34,15 @@ export const run: RunCommand = async (opts, ctx) => {
 
     const killerSlug = killer.name.replace(/\s+/g, '-');
     const base = { killer, addons, columns, assetsRoot };
+    // Both sheets draw the add-ons grouped by rarity, then by name.
+    const inSheetOrder = groupAddonsByRarity(addons).flatMap((sec) => sec.addons);
+    const metadata = (iconsOnly: boolean) =>
+      addonSheetMetadata(runInfo, { killer, balancing: doc.balancing, addons: inSheetOrder, iconsOnly });
 
     const sheet = await renderSheet({ ...base, balancing: doc.balancing, dateLabel });
     const sheetPath = path.join(outDir, `${killerSlug}-killer-addons.png`);
     reporter.claim(input, sheetPath);
-    await savePng(sheet.canvas, sheetPath);
+    await savePng(sheet.canvas, sheetPath, metadata(false));
     reporter.output(input, sheetPath);
     for (const m of sheet.missing) reporter.warn(`missing image (drawn as placeholder): ${m}`, input);
 
@@ -47,7 +53,7 @@ export const run: RunCommand = async (opts, ctx) => {
       if (icons) {
         const iconsPath = path.join(outDir, `${killerSlug}-killer-addons-icons.png`);
         reporter.claim(input, iconsPath);
-        await savePng(icons.canvas, iconsPath);
+        await savePng(icons.canvas, iconsPath, metadata(true));
         reporter.output(input, iconsPath);
         for (const m of icons.missing) reporter.warn(`missing image (cell skipped): ${m}`, input);
       } else {

@@ -12,11 +12,53 @@ import { SheetError } from '../errors.js';
  * up automatically. Offline, the last commit fetched for that ref is reused.
  */
 export function resolveAssetsRoot(): string {
-  const source = process.env.DBD_ASSETS_ROOT ?? '/opt/dbd-assets';
-  const remote = /^(?:https?|ssh|git|file):\/\//i.test(source) || /^[^/\s]+@[^:\s]+:.+/.test(source);
-  const root = remote ? resolveRemote(source) : path.resolve(source);
+  const source = assetsSource();
+  const root = isRemote(source) ? resolveRemote(source) : path.resolve(source);
   validateRoot(root);
   return root;
+}
+
+const assetsSource = (): string => process.env.DBD_ASSETS_ROOT ?? '/opt/dbd-assets';
+const SCP_LIKE = /^([^/\s]+@)?([^:/\s]+):(?!\/\/)(.+)$/;
+const isRemote = (source: string): boolean =>
+  /^(?:https?|ssh|git|file):\/\//i.test(source) || /^[^/\s]+@[^:\s]+:.+/.test(source);
+
+/**
+ * A Git URL fit to publish: user name, password, query and fragment removed. scp-like
+ * `user@host:path` becomes `ssh://host/path`. Local paths and `file://` URLs give null, so no
+ * local directory ever leaks.
+ */
+export function publicRepositoryUrl(source: string): string | null {
+  const s = source.trim();
+  if (/^(?:https?|ssh|git):\/\//i.test(s)) {
+    let u: URL;
+    try {
+      u = new URL(s);
+    } catch {
+      return null;
+    }
+    if (!u.hostname) return null;
+    const scheme = u.protocol.slice(0, -1).toLowerCase();
+    return `${scheme}://${u.host}${u.pathname.replace(/\/+$/, '')}`;
+  }
+  const scp = /^[^/\s]+@[^:\s]+:.+/.test(s) ? SCP_LIKE.exec(s) : null;
+  if (scp) return `ssh://${scp[2]}/${scp[3]!.replace(/^\/+/, '').replace(/\/+$/, '')}`;
+  return null;
+}
+
+/**
+ * Public URL of the repository the assets come from: `DBD_ASSETS_ROOT` when it is a remote URL,
+ * else the URL recorded in `<root>/.source` (written by the Docker build), else null. A local
+ * checkout yields null: its path is never reported.
+ */
+export function readAssetsRepository(root: string): string | null {
+  const source = assetsSource();
+  if (isRemote(source)) return publicRepositoryUrl(source);
+  try {
+    return publicRepositoryUrl(fs.readFileSync(path.join(root, '.source'), 'utf8'));
+  } catch {
+    return null;
+  }
 }
 
 function validateRoot(root: string): void {

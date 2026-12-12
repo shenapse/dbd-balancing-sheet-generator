@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { Canvas, SKRSContext2D } from '@napi-rs/canvas';
+import { METADATA_KEYWORD, serializeMetadata, type SheetMetadata } from '../metadata.js';
+import { setPngText } from '../png-text.js';
 import { BG_COLOR, SCOPE_COLORS, fontPt } from './theme.js';
 
 /** Scope of a limit/ban rule. */
@@ -67,8 +69,9 @@ export function drawScopeChip(
   ctx.textBaseline = 'top';
 }
 
-/** Encode the canvas as PNG and write it, creating parent directories. */
-export async function savePng(canvas: Canvas, filePath: string): Promise<void> {
+/** Encode the canvas as PNG with `metadata` embedded and write it, creating parent directories. */
+export async function savePng(canvas: Canvas, filePath: string, metadata: SheetMetadata): Promise<void> {
   await fs.mkdir(path.dirname(filePath), { recursive: true });
-  await fs.writeFile(filePath, await canvas.encode('png'));
+  const png = setPngText(await canvas.encode('png'), METADATA_KEYWORD, serializeMetadata(metadata));
+  await fs.writeFile(filePath, png);
 }
