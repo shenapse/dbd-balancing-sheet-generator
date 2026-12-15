@@ -2913,6 +2913,10 @@ exports[`golden regression > perks-the-trapper > metadata 1`] = `
           "slug": "call-of-brine",
         },
         {
+          "name": "Celestial Witness",
+          "slug": "celestial-witness",
+        },
+        {
           "name": "Corrupt Intervention",
           "slug": "corrupt-intervention",
         },
@@ -3003,6 +3007,10 @@ exports[`golden regression > perks-the-trapper > metadata 1`] = `
         {
           "name": "Friends 'til the End",
           "slug": "friends-til-the-end",
+        },
+        {
+          "name": "Funny Business",
+          "slug": "funny-business",
         },
         {
           "name": "Furtive Chase",
@@ -3105,6 +3113,10 @@ exports[`golden regression > perks-the-trapper > metadata 1`] = `
           "slug": "hex-two-can-play",
         },
         {
+          "name": "Hex: Under Your Thumb",
+          "slug": "hex-under-your-thumb",
+        },
+        {
           "name": "Hex: Undying",
           "slug": "hex-undying",
         },
@@ -3153,12 +3165,24 @@ exports[`golden regression > perks-the-trapper > metadata 1`] = `
           "slug": "keep-them-waiting",
         },
         {
+          "name": "Kill Spree",
+          "slug": "kill-spree",
+        },
+        {
           "name": "Knockout",
           "slug": "knockout",
         },
         {
           "name": "Languid Touch",
           "slug": "languid-touch",
+        },
+        {
+          "name": "Laughingstock",
+          "slug": "laughingstock",
+        },
+        {
+          "name": "Lay Waste",
+          "slug": "lay-waste",
         },
         {
           "name": "Lethal Pursuer",
