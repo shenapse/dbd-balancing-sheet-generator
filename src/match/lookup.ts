@@ -1,6 +1,7 @@
 import { SheetError } from '../errors.js';
 import type {
   Catalog,
+  GameMap,
   Item,
   ItemAddon,
   ItemVariant,
@@ -162,4 +163,13 @@ export function findOffering(cat: Catalog, side: Side, text: string): Offering |
   ).get(text);
   if (bySide) return bySide;
   return cached(cat, 'offering:any', () => new NameIndex(simple(cat.offerings), (o) => `${o.slug} (${o.side})`)).get(text);
+}
+
+/** Map by name, alias or abbreviation ("Coal Tower 1", "CT1", "RPD"). */
+export function findMap(cat: Catalog, text: string): GameMap | undefined {
+  return cached(
+    cat,
+    'map',
+    () => new NameIndex(cat.maps.map((m) => ({ record: m, names: [m.name], aliases: m.aliases })), (m) => m.name),
+  ).get(text);
 }

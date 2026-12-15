@@ -1,0 +1,6 @@
+# Killer/map pairs: one 1080x360 sheet per entry.
+pairs:
+  - { killer: The Blight, map: Blood Lodge }
+  # Aliases resolve; The Good Guy also exercises the per-killer portrait offset.
+  - killer: Chucky
+    map: CT1

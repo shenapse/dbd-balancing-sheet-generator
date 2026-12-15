@@ -27,6 +27,7 @@ import { readAssetsRef } from '../src/assets/root.js';
 import { run as addons } from '../src/commands/addons.js';
 import { run as builds } from '../src/commands/builds.js';
 import { run as items } from '../src/commands/items.js';
+import { run as maps } from '../src/commands/maps.js';
 import { run as perks } from '../src/commands/perks.js';
 import type { RunCommand } from '../src/commands/types.js';
 import { SheetError } from '../src/errors.js';
@@ -46,7 +47,7 @@ const CHANNEL_TOLERANCE = 8;
 /** Where the repo is mounted inside the image. */
 const CONTAINER_REPO = '/work';
 
-const COMMANDS: Record<string, RunCommand> = { perks, addons, items, builds };
+const COMMANDS: Record<string, RunCommand> = { perks, addons, items, builds, maps };
 
 interface Case {
   name: string;
@@ -83,6 +84,7 @@ const CASES: Case[] = [
     rules: `${EX}/blight-allowlist.yaml`,
   },
   { name: 'builds-lich-killer', command: 'builds', files: [`${EX}/lich-killer-builds.yaml`], rules: `${EX}/lich-allowlist.yaml` },
+  { name: 'maps-pairs', command: 'maps', files: [`${FX}/maps/pairs.yaml`] },
 ];
 
 /** Replace the runner's view of the output dir and the repo so summaries compare across machines. */
