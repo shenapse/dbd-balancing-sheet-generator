@@ -6,6 +6,7 @@ Generates Dead by Daylight balancing sheets as PNGs from YAML files:
 - **addons**: allowed killer power add-ons
 - **items**: allowed survivor items and their add-ons
 - **builds**: concrete killer/survivor builds, optionally checked against an allow-list
+- **maps**: a killer's portrait next to a map's artwork, one plain 1080x360 sheet per pair
 
 Each PNG also carries machine-readable data about what it shows (see [Sheet metadata](#sheet-metadata)).
 
@@ -42,6 +43,7 @@ dbd-sheet <command> [files...] [options]
   addons  <allowlist.yaml...>   power add-on sheets             docs/addons.md
   items   <allowlist.yaml...>   item / item add-on sheets       docs/items.md
   builds  <builds.yaml...>      build sheets                    docs/builds.md
+  maps    <pairs.yaml...>       killer + map sheets             docs/maps.md
   inspect <sheet.png...>        sheet metadata (JSON)           docs/metadata.md
   version                       print tool version and dbd-assets ref
 
@@ -50,7 +52,7 @@ Options:
   --columns <n>           icon columns (perks, addons)
   --rules <file>          rules file (builds)
   --universes-dir <dir>   universe files directory (perks, builds)
-  --icons-only            also render text-free icon-only sheets
+  --icons-only            also render text-free icon-only sheets (not maps)
   --json                  print a JSON summary on stdout
   --strict                exit 1 if violations are found (builds)
   -h, --help              show help
@@ -106,7 +108,8 @@ Each output path may be produced by only one input per run. If two inputs would 
 (for example two allow-lists for the same killer), the run fails with a `SheetError` (exit 2) before the
 second write; use separate runs or different `--out` directories.
 
-`--columns` applies to `perks` and `addons` only; `items` and `builds` reject it with an error.
+`--columns` applies to `perks` and `addons` only; `items`, `builds` and `maps` reject it with an error.
+`maps` also rejects `--icons-only`.
 
 ## Sheet metadata
 
@@ -125,13 +128,14 @@ Schema and field reference: [docs/metadata.md](docs/metadata.md).
 
 ## Name resolution
 
-Names in YAML (killers, perks, add-ons, items, offerings) are matched against the dbd-assets
+Names in YAML (killers, maps, perks, add-ons, items, offerings) are matched against the dbd-assets
 catalog, case-insensitively, with whitespace, `-`, `_`, `'`, `.`, `&` and quotes ignored:
 
 - the English **name** in dbd-assets;
 - **`renamed_from`** former names (an old name still resolves to the renamed entity);
 - **perk aliases and abbreviations** (`data/aliases/perks-{killer,survivor}.json`, e.g. `DS`);
 - **killer aliases** (`data/aliases/killers.json`);
+- **map aliases and abbreviations** (`data/aliases/maps.json`, e.g. `CT1`, `RPD`);
 - add-ons resolve within the chosen killer's pool, item add-ons within the item's type.
 
 A name matching more than one entity is an **ambiguity error** (exit 2) that lists the

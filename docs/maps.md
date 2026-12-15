@@ -1,0 +1,65 @@
+# Killer/map sheets (`dbd-sheet maps`)
+
+Reads a YAML file listing killer/map pairs and writes one PNG per pair: the killer's portrait
+on the left and the map's artwork on the right. The sheet carries no text and no decoration.
+
+```bash
+dbd-sheet maps examples/input/map-pairs.yaml --out output
+
+# via Docker
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" \
+  ghcr.io/shenapse/dbd-balancing-sheet-generator:main \
+  maps examples/input/map-pairs.yaml --out /work/output --json
+```
+
+![The Lich on Dead Dawg Saloon](../examples/sheets/The-Lich-Dead-Dawg-Saloon-map.png)
+
+## CLI
+
+```
+dbd-sheet maps <pairs.yaml...>
+     [--out <dir>]        Output directory (default: ./output)
+     [--json]             Print a JSON summary on stdout
+```
+
+`--columns` and `--icons-only` are rejected (exit 2).
+
+## YAML schema
+
+```yaml
+pairs:                  # At least one. One sheet per entry, in file order.
+  - { killer: The Lich, map: Dead Dawg Saloon }
+  - killer: Blight      # killer name or alias
+    map: CT1            # map name, alias or abbreviation
+```
+
+- `killer` resolves like everywhere else (see the README's "Name resolution").
+- `map` is matched against the dbd-assets map names and `data/aliases/maps.json`
+  (`CT1`, `RPD`, `Lery`, ...). Each Coal Tower variant (`Coal Tower 1`, `Coal Tower 2`) is a
+  separate map.
+- Other keys are rejected, at the top level and in each pair, so a typo cannot go unnoticed.
+  That includes `balancing:`: the sheet shows no label, and its metadata records only what the
+  sheet shows (`balancing` is always `''`).
+- A pair listed twice in one file is an error, even if the names are written differently.
+
+Examples: [`examples/input/map-pairs.yaml`](../examples/input/map-pairs.yaml),
+[`test/fixtures/maps/`](../test/fixtures/maps).
+
+## Layout
+
+The sheet is **1080 x 360** (1:3), and nothing else is drawn on it:
+
+| Area | Box | Content |
+|------|-----|---------|
+| Portrait | 360 x 360 at x = 0 | Square crop of the killer portrait: the top of the art, shifted for killers listed in `src/assets/portrait-offsets.ts`. Transparent parts show the sheet background (`#100f16`). |
+| Map | 720 x 360 at x = 360 | Map artwork scaled to cover the 2:1 box and cropped around its centre. For the 16:9 screenshots, that cuts about 6% from the top and 6% from the bottom. |
+
+The two areas touch, with no gap, border or margin. A missing image is drawn as a grey
+placeholder and reported as a warning.
+
+## Output
+
+`<Killer>-<Map>-map.png`, with spaces and other punctuation turned into `-` and apostrophes
+removed: `The-Lich-Dead-Dawg-Saloon-map.png`, `The-Trapper-Wreckers-Yard-map.png`.
+
+The embedded metadata has `kind: "killer-map"`; see [metadata.md](metadata.md#killer-map).
