@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { mapSheetFileName, run } from '../src/commands/maps.js';
 import { SheetError } from '../src/errors.js';
 import { readMetadata } from '../src/metadata.js';
-import { coverCrop, SHEET_H, SHEET_W } from '../src/render/map-sheet.js';
+import { BLEND, coverCrop, PORTRAIT, SHEET_H, SHEET_W, smoothstep } from '../src/render/map-sheet.js';
 import { Reporter } from '../src/report.js';
 import { parseMapPairs } from '../src/rules/map-pairs.js';
 import { loadYamlFile } from '../src/rules/yaml.js';
@@ -59,6 +59,10 @@ describe('map sheet geometry', () => {
     expect(coverCrop(2000, 1000, 720, 360)).toEqual({ sx: 0, sy: 0, sw: 2000, sh: 1000 });
   });
 
+  it('smoothstep eases from 0 to 1 and clamps outside', () => {
+    expect([smoothstep(-1), smoothstep(0), smoothstep(0.5), smoothstep(1), smoothstep(2)]).toEqual([0, 0, 0.5, 1, 1]);
+  });
+
   it('file names drop apostrophes and join words with dashes', () => {
     expect(mapSheetFileName('The Blight', 'Blood Lodge')).toBe('The-Blight-Blood-Lodge-map.png');
     expect(mapSheetFileName('The Trapper', "Wrecker's Yard")).toBe('The-Trapper-Wreckers-Yard-map.png');
@@ -90,7 +94,7 @@ describe('maps command', () => {
     });
   });
 
-  it('--transparent leaves the portrait background transparent and keeps the map opaque', async () => {
+  it('--transparent leaves the portrait background transparent and keeps the map opaque past the blend', async () => {
     const pixels = async (file: string) => {
       const img = await loadImage(file);
       const c = createCanvas(img.width, img.height);
@@ -124,8 +128,13 @@ describe('maps command', () => {
     // slightly translucent throughout, so "visible" is alpha > 0, not 255).
     expect(portrait.clear).toBeGreaterThan(0);
     expect(portrait.clear).toBeLessThan(portrait.total);
-    const mapArea = alphaCounts(data, SHEET_H, SHEET_W);
+    const mapArea = alphaCounts(data, PORTRAIT + BLEND, SHEET_W);
     expect(mapArea.opaque).toBe(mapArea.total);
+    // At the seam the portrait has faded out and the map is half faded in, on every row.
+    for (let y = 0; y < SHEET_H; y++) {
+      const a = data[(y * SHEET_W + PORTRAIT) * 4 + 3]!;
+      expect(Math.abs(a - 128)).toBeLessThanOrEqual(4);
+    }
 
     // The opaque sheet has no transparent pixel at all.
     await run(opts([fx('pairs.yaml')], out), { catalog: cat, assetsRoot: root, reporter: newReporter(), generator });
