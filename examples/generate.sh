@@ -35,3 +35,4 @@ run addons "$in/blight-allowlist.yaml" --icons-only
 run items  "$in/blight-allowlist.yaml" --icons-only
 run builds "$in/blight-survivor-builds.yaml" --rules "$in/blight-allowlist.yaml"
 run builds "$in/lich-killer-builds.yaml"     --rules "$in/lich-allowlist.yaml"
+run maps   "$in/map-pairs.yaml"
