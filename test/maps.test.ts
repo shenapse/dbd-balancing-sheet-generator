@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { loadImage } from '@napi-rs/canvas';
+import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { describe, expect, it } from 'vitest';
 import { mapSheetFileName, run } from '../src/commands/maps.js';
 import { SheetError } from '../src/errors.js';
@@ -14,7 +14,14 @@ import { cat, generator, root } from './helpers.js';
 
 const fx = (n: string) => path.resolve('test/fixtures/maps', n);
 const newReporter = () => new Reporter({ tool: 't', version: '0', assetsRef: null, command: 'maps' }, true);
-const opts = (files: string[], out: string, iconsOnly = false) => ({ files, out, iconsOnly, json: false, strict: false });
+const opts = (files: string[], out: string, iconsOnly = false, transparent = false) => ({
+  files,
+  out,
+  iconsOnly,
+  json: false,
+  strict: false,
+  transparent,
+});
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'maps-'));
 
 describe('pairs file', () => {
@@ -56,6 +63,7 @@ describe('map sheet geometry', () => {
     expect(mapSheetFileName('The Blight', 'Blood Lodge')).toBe('The-Blight-Blood-Lodge-map.png');
     expect(mapSheetFileName('The Trapper', "Wrecker's Yard")).toBe('The-Trapper-Wreckers-Yard-map.png');
     expect(mapSheetFileName('The Nurse', 'Coal Tower 1')).toBe('The-Nurse-Coal-Tower-1-map.png');
+    expect(mapSheetFileName('The Nurse', 'Coal Tower 1', true)).toBe('The-Nurse-Coal-Tower-1-map-transparent.png');
   });
 });
 
@@ -78,8 +86,54 @@ describe('maps command', () => {
       iconsOnly: false,
       killer: { slug: 'the-good-guy', name: 'The Good Guy' },
       balancing: '',
-      content: { map: { slug: 'coal-tower-1', name: 'Coal Tower 1' } },
+      content: { map: { slug: 'coal-tower-1', name: 'Coal Tower 1' }, transparent: false },
     });
+  });
+
+  it('--transparent leaves the portrait background transparent and keeps the map opaque', async () => {
+    const pixels = async (file: string) => {
+      const img = await loadImage(file);
+      const c = createCanvas(img.width, img.height);
+      c.getContext('2d').drawImage(img, 0, 0);
+      return c.getContext('2d').getImageData(0, 0, img.width, img.height).data;
+    };
+    const alphaCounts = (data: Uint8ClampedArray, x0: number, x1: number) => {
+      let clear = 0;
+      let opaque = 0;
+      for (let y = 0; y < SHEET_H; y++) {
+        for (let x = x0; x < x1; x++) {
+          const a = data[(y * SHEET_W + x) * 4 + 3]!;
+          if (a === 0) clear++;
+          else if (a === 255) opaque++;
+        }
+      }
+      return { clear, opaque, total: (x1 - x0) * SHEET_H };
+    };
+
+    const out = tmp();
+    const reporter = newReporter();
+    await run(opts([fx('pairs.yaml')], out, false, true), { catalog: cat, assetsRoot: root, reporter, generator });
+    const file = path.join(out, 'The-Blight-Blood-Lodge-map-transparent.png');
+    expect(reporter.files[0]!.outputs).toEqual([
+      file,
+      path.join(out, 'The-Good-Guy-Coal-Tower-1-map-transparent.png'),
+    ]);
+    const data = await pixels(file);
+    const portrait = alphaCounts(data, 0, SHEET_H);
+    // Around the figure nothing is drawn; the figure itself is visible (the Blight's art is
+    // slightly translucent throughout, so "visible" is alpha > 0, not 255).
+    expect(portrait.clear).toBeGreaterThan(0);
+    expect(portrait.clear).toBeLessThan(portrait.total);
+    const mapArea = alphaCounts(data, SHEET_H, SHEET_W);
+    expect(mapArea.opaque).toBe(mapArea.total);
+
+    // The opaque sheet has no transparent pixel at all.
+    await run(opts([fx('pairs.yaml')], out), { catalog: cat, assetsRoot: root, reporter: newReporter(), generator });
+    const opaque = await pixels(path.join(out, 'The-Blight-Blood-Lodge-map.png'));
+    expect(alphaCounts(opaque, 0, SHEET_W).opaque).toBe(SHEET_W * SHEET_H);
+
+    const meta = readMetadata(fs.readFileSync(file)) as Record<string, unknown>;
+    expect(meta).toMatchObject({ kind: 'killer-map', content: { transparent: true } });
   });
 
   it('rejects --icons-only and missing inputs', async () => {

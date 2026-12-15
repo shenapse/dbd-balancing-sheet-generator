@@ -115,6 +115,8 @@ export interface BuildSheetContent {
 export interface MapSheetContent {
   /** The map shown next to the killer. */
   map: Ref;
+  /** true when the sheet background is transparent (`--transparent`), false on the opaque sheet. */
+  transparent: boolean;
 }
 
 export type SheetMetadata = Envelope &
@@ -231,11 +233,11 @@ export function buildSheetMetadata(
 }
 
 /** Metadata of a killer/map sheet. The sheet shows no balancing label, so `balancing` is ''. */
-export function mapSheetMetadata(run: RunInfo, a: { killer: Killer; map: GameMap }): SheetMetadata {
+export function mapSheetMetadata(run: RunInfo, a: { killer: Killer; map: GameMap; transparent: boolean }): SheetMetadata {
   return {
     ...envelope(run, 'killer-map', false, a.killer, ''),
     kind: 'killer-map',
-    content: { map: ref(a.map) },
+    content: { map: ref(a.map), transparent: a.transparent },
   };
 }
 

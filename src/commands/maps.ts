@@ -15,9 +15,12 @@ const fileWord = (name: string): string =>
     .replace(/[^A-Za-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
-/** Output filename of one pair, e.g. `The-Blight-Blood-Lodge-map.png`. */
-export const mapSheetFileName = (killerName: string, mapName: string): string =>
-  `${fileWord(killerName)}-${fileWord(mapName)}-map.png`;
+/**
+ * Output filename of one pair, e.g. `The-Blight-Blood-Lodge-map.png`, or
+ * `The-Blight-Blood-Lodge-map-transparent.png` for the transparent variant.
+ */
+export const mapSheetFileName = (killerName: string, mapName: string, transparent = false): string =>
+  `${fileWord(killerName)}-${fileWord(mapName)}-map${transparent ? '-transparent' : ''}.png`;
 
 /** `dbd-sheet maps`: one killer/map sheet per pair in each pairs file. */
 export const run: RunCommand = async (opts, ctx) => {
@@ -26,6 +29,7 @@ export const run: RunCommand = async (opts, ctx) => {
   const { catalog, assetsRoot, reporter } = ctx;
   const runInfo: RunInfo = { generator: ctx.generator, now: now() };
   const outDir = path.resolve(opts.out);
+  const transparent = opts.transparent ?? false;
 
   for (const input of opts.files) {
     const abs = path.resolve(input);
@@ -33,10 +37,10 @@ export const run: RunCommand = async (opts, ctx) => {
     const doc = parseMapPairs(catalog, loadYamlFile(abs), abs);
 
     for (const { killer, map } of doc.pairs) {
-      const sheet = await renderMapSheet({ killer, map, assetsRoot });
-      const sheetPath = path.join(outDir, mapSheetFileName(killer.name, map.name));
+      const sheet = await renderMapSheet({ killer, map, assetsRoot, transparent });
+      const sheetPath = path.join(outDir, mapSheetFileName(killer.name, map.name, transparent));
       reporter.claim(input, sheetPath);
-      await savePng(sheet.canvas, sheetPath, mapSheetMetadata(runInfo, { killer, map }));
+      await savePng(sheet.canvas, sheetPath, mapSheetMetadata(runInfo, { killer, map, transparent }));
       reporter.output(input, sheetPath);
       for (const m of sheet.missing) reporter.warn(`missing image (drawn as placeholder): ${m}`, input);
       reporter.log(`[${killer.name}] map: ${map.name}`);

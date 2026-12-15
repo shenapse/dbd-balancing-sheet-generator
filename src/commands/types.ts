@@ -15,6 +15,8 @@ export interface CommandOptions {
   /** `--universes-dir` (perks/builds). */
   universesDir?: string;
   iconsOnly: boolean;
+  /** `--transparent` (maps): leave the portrait background transparent. */
+  transparent?: boolean;
   json: boolean;
   strict: boolean;
 }

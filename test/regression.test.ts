@@ -55,6 +55,7 @@ interface Case {
   files: string[];
   rules?: string;
   iconsOnly?: boolean;
+  transparent?: boolean;
 }
 
 const FX = 'test/fixtures';
@@ -85,6 +86,7 @@ const CASES: Case[] = [
   },
   { name: 'builds-lich-killer', command: 'builds', files: [`${EX}/lich-killer-builds.yaml`], rules: `${EX}/lich-allowlist.yaml` },
   { name: 'maps-pairs', command: 'maps', files: [`${FX}/maps/pairs.yaml`] },
+  { name: 'maps-pairs-transparent', command: 'maps', files: [`${FX}/maps/pairs.yaml`], transparent: true },
 ];
 
 /** Replace the runner's view of the output dir and the repo so summaries compare across machines. */
@@ -112,6 +114,7 @@ async function runCaseInProcess(c: Case, out: string): Promise<unknown> {
         json: true,
         strict: false,
         ...(c.rules ? { rules: c.rules } : {}),
+        ...(c.transparent ? { transparent: true } : {}),
       },
       { catalog: cat, assetsRoot: root, reporter, generator: TEST_GENERATOR },
     );
@@ -139,6 +142,7 @@ function runCaseInImage(image: string, c: Case, out: string): unknown {
   const args = [c.command, ...c.files, '--out', `${CONTAINER_REPO}/${outRel}`, '--json'];
   if (c.rules) args.push('--rules', c.rules);
   if (c.iconsOnly) args.push('--icons-only');
+  if (c.transparent) args.push('--transparent');
   const r = docker(image, args);
   // 0 = success, 2 = SheetError (expected-error cases); anything else is a crash.
   if (r.error || (r.status !== 0 && r.status !== 2)) {

@@ -43,6 +43,11 @@ describe('cli', () => {
       expect(r.stderr).toMatch(/--columns is not supported/);
     }
   });
+  it('only maps accepts --transparent', () => {
+    const r = run(['perks', 'x.yaml', '--transparent']);
+    expect(r.status).toBe(2);
+    expect(r.stderr).toMatch(/--transparent is not supported by "perks" \(maps only\)/);
+  });
   it('perks fails on a duplicate output across inputs', () => {
     const f = path.join(REPO, 'test/fixtures/perks/the-trapper.yaml');
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'bsg-dup-'));

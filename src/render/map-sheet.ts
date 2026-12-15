@@ -6,7 +6,8 @@ import { BG_COLOR, PLACEHOLDER_COLOR } from './theme.js';
 /**
  * Killer/map sheet: 1080x360 (1:3), no text and no decoration. The killer's square portrait crop
  * (360x360, on the sheet background) sits flush against the map artwork (720x360, 2:1), which is
- * scaled to cover its box and centre-cropped.
+ * scaled to cover its box and centre-cropped. With `transparent`, the sheet background is left
+ * transparent, so the portrait's own transparent parts stay transparent in the PNG.
  */
 export const SHEET_H = 360;
 export const PORTRAIT = SHEET_H;
@@ -36,14 +37,17 @@ export async function renderMapSheet(a: {
   killer: Killer;
   map: GameMap;
   assetsRoot: string;
+  transparent?: boolean;
 }): Promise<{ canvas: Canvas; missing: string[] }> {
   const canvas = createCanvas(SHEET_W, SHEET_H);
   const ctx = canvas.getContext('2d');
   // The map art is up to 3840 px wide: downscale it with the best filter.
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  ctx.fillStyle = BG_COLOR;
-  ctx.fillRect(0, 0, SHEET_W, SHEET_H);
+  if (!a.transparent) {
+    ctx.fillStyle = BG_COLOR;
+    ctx.fillRect(0, 0, SHEET_W, SHEET_H);
+  }
   const missing: string[] = [];
 
   const portrait = await loadImageCached(killerPortraitPath(a.assetsRoot, a.killer.slug));

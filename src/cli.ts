@@ -27,6 +27,7 @@ Options:
   --rules <file>          rules file (builds)
   --universes-dir <dir>   universe files directory
   --icons-only            render icons only (not maps)
+  --transparent           transparent killer background (maps only)
   --json                  print a JSON summary on stdout
   --strict                exit 1 if violations are found
   -h, --help              show this help
@@ -68,6 +69,7 @@ export function parseCommandOptions(argv: string[]): { opts: CommandOptions; hel
         rules: { type: 'string' },
         'universes-dir': { type: 'string' },
         'icons-only': { type: 'boolean', default: false },
+        transparent: { type: 'boolean', default: false },
         json: { type: 'boolean', default: false },
         strict: { type: 'boolean', default: false },
         help: { type: 'boolean', short: 'h', default: false },
@@ -85,6 +87,7 @@ export function parseCommandOptions(argv: string[]): { opts: CommandOptions; hel
     files: positionals,
     out: values.out ?? './output',
     iconsOnly: values['icons-only'] ?? false,
+    ...(values.transparent ? { transparent: true } : {}),
     json: values.json ?? false,
     strict: values.strict ?? false,
     ...(columns !== undefined ? { columns } : {}),
@@ -126,6 +129,9 @@ async function main(argv: string[]): Promise<number> {
   }
   if (opts.columns !== undefined && (cmd === 'items' || cmd === 'builds' || cmd === 'maps')) {
     throw new SheetError(`--columns is not supported by "${cmd}" (perks and addons only).`);
+  }
+  if (opts.transparent && cmd !== 'maps') {
+    throw new SheetError(`--transparent is not supported by "${cmd}" (maps only).`);
   }
   const assetsRoot = resolveAssetsRoot();
   const assetsRef = readAssetsRef(assetsRoot);
