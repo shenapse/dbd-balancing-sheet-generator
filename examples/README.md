@@ -85,6 +85,11 @@ One plain 1080x360 sheet per killer/map pair: the portrait on the left, the map 
 
 ![The Blight on Blood Lodge](sheets/The-Blight-Blood-Lodge-map.png)
 
+With `--transparent` the background around the killer is left transparent
+(`*-map-transparent.png`), for laying the sheet over your own backdrop:
+
+![The Lich on Dead Dawg Saloon, transparent](sheets/The-Lich-Dead-Dawg-Saloon-map-transparent.png)
+
 ## Icon-only variants (`--icons-only`)
 
 `perks`, `addons` and `items` also write text-free sheets next to the regular ones:
