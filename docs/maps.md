@@ -19,6 +19,7 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" \
 ```
 dbd-sheet maps <pairs.yaml...>
      [--out <dir>]        Output directory (default: ./output)
+     [--transparent]      Transparent killer background (see below)
      [--json]             Print a JSON summary on stdout
 ```
 
@@ -51,15 +52,26 @@ The sheet is **1080 x 360** (1:3), and nothing else is drawn on it:
 
 | Area | Box | Content |
 |------|-----|---------|
-| Portrait | 360 x 360 at x = 0 | Square crop of the killer portrait: the top of the art, shifted for killers listed in `src/assets/portrait-offsets.ts`. Transparent parts show the sheet background (`#100f16`). |
+| Portrait | 360 x 360 at x = 0 | Square crop of the killer portrait: the top of the art, shifted for killers listed in `src/assets/portrait-offsets.ts`. Transparent parts show the sheet background (`#100f16`), or stay transparent with `--transparent`. |
 | Map | 720 x 360 at x = 360 | Map artwork scaled to cover the 2:1 box and cropped around its centre. For the 16:9 screenshots, that cuts about 6% from the top and 6% from the bottom. |
 
 The two areas touch, with no gap, border or margin. A missing image is drawn as a grey
 placeholder and reported as a warning.
 
+### Transparent background (`--transparent`)
+
+With `--transparent` the sheet background is not painted, so the area around the killer is
+transparent in the PNG (alpha 0) and the sheet can be laid over any backdrop. The killer art
+keeps its own alpha: a figure drawn semi-transparent in dbd-assets stays semi-transparent. The
+map artwork is opaque either way. Size, layout and placeholders are unchanged.
+
+The flag replaces the opaque sheet rather than adding to it; run twice to get both.
+
 ## Output
 
 `<Killer>-<Map>-map.png`, with spaces and other punctuation turned into `-` and apostrophes
 removed: `The-Lich-Dead-Dawg-Saloon-map.png`, `The-Trapper-Wreckers-Yard-map.png`.
+With `--transparent` the name ends in `-map-transparent.png`
+(`The-Lich-Dead-Dawg-Saloon-map-transparent.png`), so both variants can share one `--out`.
 
 The embedded metadata has `kind: "killer-map"`; see [metadata.md](metadata.md#killer-map).

@@ -170,12 +170,15 @@ them.
 
 ```json
 "content": {
-  "map": { "slug": "dead-dawg-saloon", "name": "Dead Dawg Saloon" }
+  "map": { "slug": "dead-dawg-saloon", "name": "Dead Dawg Saloon" },
+  "transparent": false
 }
 ```
 
-- `map`: the map drawn next to `killer`. `iconsOnly` is always `false`, and `balancing` is
-  always `''` (the sheet shows no label).
+- `map`: the map drawn next to `killer`.
+- `transparent`: `true` when the sheet background was left transparent (`--transparent`).
+
+`iconsOnly` is always `false`, and `balancing` is always `''` (the sheet shows no label).
 
 ## Compatibility
 

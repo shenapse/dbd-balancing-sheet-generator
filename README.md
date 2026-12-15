@@ -53,6 +53,7 @@ Options:
   --rules <file>          rules file (builds)
   --universes-dir <dir>   universe files directory (perks, builds)
   --icons-only            also render text-free icon-only sheets (not maps)
+  --transparent           transparent killer background (maps only)
   --json                  print a JSON summary on stdout
   --strict                exit 1 if violations are found (builds)
   -h, --help              show help
@@ -109,7 +110,7 @@ Each output path may be produced by only one input per run. If two inputs would 
 second write; use separate runs or different `--out` directories.
 
 `--columns` applies to `perks` and `addons` only; `items`, `builds` and `maps` reject it with an error.
-`maps` also rejects `--icons-only`.
+`maps` also rejects `--icons-only`, and `--transparent` is accepted by `maps` only.
 
 ## Sheet metadata
 
