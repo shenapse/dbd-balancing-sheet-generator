@@ -73,7 +73,7 @@ game data can add perks to a sheet by itself.
 | `tool.revision` | Git commit the tool was built from; `null` outside image builds. With `repository` it names the exact code. |
 | `assets.repository` | Public URL of the dbd-assets repository. User names, passwords and query strings are removed. `null` for a local checkout: its path is never recorded. |
 | `assets.ref` | dbd-assets commit SHA; `null` if unknown. |
-| `kind` | `killer-perks`, `survivor-perks`, `killer-addons`, `items`, `killer-builds` or `survivor-builds`. |
+| `kind` | `killer-perks`, `survivor-perks`, `killer-addons`, `items`, `killer-builds`, `survivor-builds` or `killer-map`. |
 | `iconsOnly` | `true` for the `--icons-only` variant. |
 | `generated` | When the tool ran: ISO 8601 UTC, whole seconds (honours `SOURCE_DATE_EPOCH`). |
 | `killer` | The killer the sheet is for; `null` only on a survivor build sheet without one. |
@@ -165,6 +165,20 @@ them.
 - `violations`: the rule violations the sheet marks, in the same shape as the `--json` summary
   (`row` and slot numbers are 1-based). `null` when the sheet was made without `--rules`; `[]`
   when rules were checked and nothing was broken.
+
+### `killer-map`
+
+```json
+"content": {
+  "map": { "slug": "dead-dawg-saloon", "name": "Dead Dawg Saloon" },
+  "transparent": false
+}
+```
+
+- `map`: the map drawn next to `killer`.
+- `transparent`: `true` when the sheet background was left transparent (`--transparent`).
+
+`iconsOnly` is always `false`, and `balancing` is always `''` (the sheet shows no label).
 
 ## Compatibility
 

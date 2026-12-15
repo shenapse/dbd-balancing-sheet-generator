@@ -1,0 +1,5 @@
+# Killer/map pairs for `dbd-sheet maps`: one sheet per entry.
+# The Lich's map is the one noted in lich-allowlist.yaml.
+pairs:
+  - { killer: The Lich, map: Dead Dawg Saloon }
+  - { killer: The Blight, map: Blood Lodge }

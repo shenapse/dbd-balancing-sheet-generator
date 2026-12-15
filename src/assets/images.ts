@@ -28,6 +28,9 @@ export const offeringImagePath = (root: string, o: Offering): string => img(root
 export const killerPortraitPath = (root: string, killerSlug: string): string =>
   img(root, 'killers', 'portrait', `${killerSlug}.webp`);
 
+/** images/maps/<slug>.webp — map artwork (mostly 16:9 screenshots). */
+export const mapImagePath = (root: string, mapSlug: string): string => img(root, 'maps', `${mapSlug}.webp`);
+
 /** images/powers/<killer>/icon.webp */
 export const powerIconPath = (root: string, killerSlug: string): string =>
   img(root, 'powers', killerSlug, 'icon.webp');

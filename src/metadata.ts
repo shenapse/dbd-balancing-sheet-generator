@@ -1,4 +1,4 @@
-import { RARITY, type Killer, type Perk, type PowerAddon } from './assets/catalog.js';
+import { RARITY, type GameMap, type Killer, type Perk, type PowerAddon } from './assets/catalog.js';
 import type { BuildModel } from './rules/build-file.js';
 import type { ClassifiedItemLimits } from './rules/item-limits.js';
 import type { LimitBuckets } from './rules/perk-limits.js';
@@ -50,7 +50,8 @@ export type SheetKind =
   | 'killer-addons'
   | 'items'
   | 'killer-builds'
-  | 'survivor-builds';
+  | 'survivor-builds'
+  | 'killer-map';
 
 /** Fields every sheet carries. They identify the sheet, so a sheet and its icons-only variant share them. */
 interface Envelope extends GeneratorInfo {
@@ -111,12 +112,20 @@ export interface BuildSheetContent {
   violations: Violation[] | null;
 }
 
+export interface MapSheetContent {
+  /** The map shown next to the killer. */
+  map: Ref;
+  /** true when the sheet background is transparent (`--transparent`), false on the opaque sheet. */
+  transparent: boolean;
+}
+
 export type SheetMetadata = Envelope &
   (
     | { kind: 'killer-perks' | 'survivor-perks'; content: PerkSheetContent }
     | { kind: 'killer-addons'; content: AddonSheetContent }
     | { kind: 'items'; content: ItemSheetContent }
     | { kind: 'killer-builds' | 'survivor-builds'; content: BuildSheetContent }
+    | { kind: 'killer-map'; content: MapSheetContent }
   );
 
 /** Per-run values shared by every sheet's envelope. */
@@ -220,6 +229,15 @@ export function buildSheetMetadata(
       })),
       violations: a.violations,
     },
+  };
+}
+
+/** Metadata of a killer/map sheet. The sheet shows no balancing label, so `balancing` is ''. */
+export function mapSheetMetadata(run: RunInfo, a: { killer: Killer; map: GameMap; transparent: boolean }): SheetMetadata {
+  return {
+    ...envelope(run, 'killer-map', false, a.killer, ''),
+    kind: 'killer-map',
+    content: { map: ref(a.map), transparent: a.transparent },
   };
 }
 

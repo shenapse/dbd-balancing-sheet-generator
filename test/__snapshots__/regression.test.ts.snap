@@ -2153,6 +2153,168 @@ exports[`golden regression > items-the-trapper 1`] = `
 }
 `;
 
+exports[`golden regression > maps-pairs > metadata 1`] = `
+{
+  "The-Blight-Blood-Lodge-map.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "",
+    "content": {
+      "map": {
+        "name": "Blood Lodge",
+        "slug": "blood-lodge",
+      },
+      "transparent": false,
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Blight",
+      "slug": "the-blight",
+    },
+    "kind": "killer-map",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+  "The-Good-Guy-Coal-Tower-1-map.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "",
+    "content": {
+      "map": {
+        "name": "Coal Tower 1",
+        "slug": "coal-tower-1",
+      },
+      "transparent": false,
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Good Guy",
+      "slug": "the-good-guy",
+    },
+    "kind": "killer-map",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+}
+`;
+
+exports[`golden regression > maps-pairs 1`] = `
+{
+  "assetsRef": null,
+  "command": "maps",
+  "files": [
+    {
+      "input": "test/fixtures/maps/pairs.yaml",
+      "outputs": [
+        "The-Blight-Blood-Lodge-map.png",
+        "The-Good-Guy-Coal-Tower-1-map.png",
+      ],
+      "warnings": [],
+    },
+  ],
+  "tool": "balancing-sheet-generator",
+  "version": "test",
+  "warnings": [],
+}
+`;
+
+exports[`golden regression > maps-pairs-transparent > metadata 1`] = `
+{
+  "The-Blight-Blood-Lodge-map-transparent.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "",
+    "content": {
+      "map": {
+        "name": "Blood Lodge",
+        "slug": "blood-lodge",
+      },
+      "transparent": true,
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Blight",
+      "slug": "the-blight",
+    },
+    "kind": "killer-map",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+  "The-Good-Guy-Coal-Tower-1-map-transparent.png": {
+    "assets": {
+      "ref": null,
+      "repository": null,
+    },
+    "balancing": "",
+    "content": {
+      "map": {
+        "name": "Coal Tower 1",
+        "slug": "coal-tower-1",
+      },
+      "transparent": true,
+    },
+    "generated": "2026-01-01T12:00:00Z",
+    "iconsOnly": false,
+    "killer": {
+      "name": "The Good Guy",
+      "slug": "the-good-guy",
+    },
+    "kind": "killer-map",
+    "schema": "dbd-sheet/v1",
+    "tool": {
+      "name": "balancing-sheet-generator",
+      "repository": "https://github.com/shenapse/dbd-balancing-sheet-generator",
+      "revision": null,
+      "version": "test",
+    },
+  },
+}
+`;
+
+exports[`golden regression > maps-pairs-transparent 1`] = `
+{
+  "assetsRef": null,
+  "command": "maps",
+  "files": [
+    {
+      "input": "test/fixtures/maps/pairs.yaml",
+      "outputs": [
+        "The-Blight-Blood-Lodge-map-transparent.png",
+        "The-Good-Guy-Coal-Tower-1-map-transparent.png",
+      ],
+      "warnings": [],
+    },
+  ],
+  "tool": "balancing-sheet-generator",
+  "version": "test",
+  "warnings": [],
+}
+`;
+
 exports[`golden regression > perks-blight > metadata 1`] = `
 {
   "The-Blight-killer-perks-icons.png": {
@@ -2913,6 +3075,10 @@ exports[`golden regression > perks-the-trapper > metadata 1`] = `
           "slug": "call-of-brine",
         },
         {
+          "name": "Celestial Witness",
+          "slug": "celestial-witness",
+        },
+        {
           "name": "Corrupt Intervention",
           "slug": "corrupt-intervention",
         },
@@ -3003,6 +3169,10 @@ exports[`golden regression > perks-the-trapper > metadata 1`] = `
         {
           "name": "Friends 'til the End",
           "slug": "friends-til-the-end",
+        },
+        {
+          "name": "Funny Business",
+          "slug": "funny-business",
         },
         {
           "name": "Furtive Chase",
@@ -3105,6 +3275,10 @@ exports[`golden regression > perks-the-trapper > metadata 1`] = `
           "slug": "hex-two-can-play",
         },
         {
+          "name": "Hex: Under Your Thumb",
+          "slug": "hex-under-your-thumb",
+        },
+        {
           "name": "Hex: Undying",
           "slug": "hex-undying",
         },
@@ -3153,12 +3327,24 @@ exports[`golden regression > perks-the-trapper > metadata 1`] = `
           "slug": "keep-them-waiting",
         },
         {
+          "name": "Kill Spree",
+          "slug": "kill-spree",
+        },
+        {
           "name": "Knockout",
           "slug": "knockout",
         },
         {
           "name": "Languid Touch",
           "slug": "languid-touch",
+        },
+        {
+          "name": "Laughingstock",
+          "slug": "laughingstock",
+        },
+        {
+          "name": "Lay Waste",
+          "slug": "lay-waste",
         },
         {
           "name": "Lethal Pursuer",

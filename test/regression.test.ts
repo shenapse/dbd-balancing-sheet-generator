@@ -27,6 +27,7 @@ import { readAssetsRef } from '../src/assets/root.js';
 import { run as addons } from '../src/commands/addons.js';
 import { run as builds } from '../src/commands/builds.js';
 import { run as items } from '../src/commands/items.js';
+import { run as maps } from '../src/commands/maps.js';
 import { run as perks } from '../src/commands/perks.js';
 import type { RunCommand } from '../src/commands/types.js';
 import { SheetError } from '../src/errors.js';
@@ -46,7 +47,7 @@ const CHANNEL_TOLERANCE = 8;
 /** Where the repo is mounted inside the image. */
 const CONTAINER_REPO = '/work';
 
-const COMMANDS: Record<string, RunCommand> = { perks, addons, items, builds };
+const COMMANDS: Record<string, RunCommand> = { perks, addons, items, builds, maps };
 
 interface Case {
   name: string;
@@ -54,6 +55,7 @@ interface Case {
   files: string[];
   rules?: string;
   iconsOnly?: boolean;
+  transparent?: boolean;
 }
 
 const FX = 'test/fixtures';
@@ -83,6 +85,8 @@ const CASES: Case[] = [
     rules: `${EX}/blight-allowlist.yaml`,
   },
   { name: 'builds-lich-killer', command: 'builds', files: [`${EX}/lich-killer-builds.yaml`], rules: `${EX}/lich-allowlist.yaml` },
+  { name: 'maps-pairs', command: 'maps', files: [`${FX}/maps/pairs.yaml`] },
+  { name: 'maps-pairs-transparent', command: 'maps', files: [`${FX}/maps/pairs.yaml`], transparent: true },
 ];
 
 /** Replace the runner's view of the output dir and the repo so summaries compare across machines. */
@@ -110,6 +114,7 @@ async function runCaseInProcess(c: Case, out: string): Promise<unknown> {
         json: true,
         strict: false,
         ...(c.rules ? { rules: c.rules } : {}),
+        ...(c.transparent ? { transparent: true } : {}),
       },
       { catalog: cat, assetsRoot: root, reporter, generator: TEST_GENERATOR },
     );
@@ -137,6 +142,7 @@ function runCaseInImage(image: string, c: Case, out: string): unknown {
   const args = [c.command, ...c.files, '--out', `${CONTAINER_REPO}/${outRel}`, '--json'];
   if (c.rules) args.push('--rules', c.rules);
   if (c.iconsOnly) args.push('--icons-only');
+  if (c.transparent) args.push('--transparent');
   const r = docker(image, args);
   // 0 = success, 2 = SheetError (expected-error cases); anything else is a crash.
   if (r.error || (r.status !== 0 && r.status !== 2)) {

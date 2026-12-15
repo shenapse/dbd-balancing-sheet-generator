@@ -10,6 +10,7 @@ What each command produces, rendered from real balancing files borrowed from dbd
 | [`blight-survivor-builds.yaml`](input/blight-survivor-builds.yaml) | survivor builds (`survivors:`) |
 | [`lich-allowlist.yaml`](input/lich-allowlist.yaml) | `--rules` for the killer builds |
 | [`lich-killer-builds.yaml`](input/lich-killer-builds.yaml) | killer builds (`builds:`) |
+| [`map-pairs.yaml`](input/map-pairs.yaml) | killer/map pairs for `maps` |
 
 ## Running the commands
 
@@ -71,6 +72,23 @@ any build breaks the allow-list.
 ![Survivor builds](sheets/The-Blight-survivor-builds.png)
 
 ![Killer builds](sheets/The-Lich-killer-builds.png)
+
+## maps
+
+```bash
+dbd-sheet maps examples/input/map-pairs.yaml
+```
+
+One plain 1080x360 sheet per killer/map pair: the portrait on the left, the map on the right.
+
+![The Lich on Dead Dawg Saloon](sheets/The-Lich-Dead-Dawg-Saloon-map.png)
+
+![The Blight on Blood Lodge](sheets/The-Blight-Blood-Lodge-map.png)
+
+With `--transparent` the background around the killer is left transparent
+(`*-map-transparent.png`), for laying the sheet over your own backdrop:
+
+![The Lich on Dead Dawg Saloon, transparent](sheets/The-Lich-Dead-Dawg-Saloon-map-transparent.png)
 
 ## Icon-only variants (`--icons-only`)
 

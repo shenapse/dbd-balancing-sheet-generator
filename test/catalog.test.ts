@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  itemAddonImagePath, itemVariantImagePath, killerPortraitPath, offeringImagePath,
+  itemAddonImagePath, itemVariantImagePath, killerPortraitPath, mapImagePath, offeringImagePath,
   perkImagePath, powerAddonImagePath, powerIconPath,
 } from '../src/assets/images.js';
 import { readAssetsRef } from '../src/assets/root.js';
@@ -17,6 +17,7 @@ describe('catalog', () => {
     expect(cat.items.length).toBeGreaterThanOrEqual(7);
     expect(cat.itemVariants.length).toBeGreaterThanOrEqual(32);
     expect(cat.offerings.length).toBeGreaterThanOrEqual(27);
+    expect(cat.maps.length).toBeGreaterThanOrEqual(48);
   });
   it('maps renamed perks to the old image slug', () => {
     const p = cat.perks.find((x) => x.renamedFrom)!;
@@ -35,5 +36,6 @@ describe('image paths exist', () => {
   it('item add-ons', () => expect(missing(cat.itemAddons.map((a) => itemAddonImagePath(root, a)))).toEqual([]));
   it('offerings', () => expect(missing(cat.offerings.map((o) => offeringImagePath(root, o)))).toEqual([]));
   it('killer portraits', () => expect(missing(cat.killers.map((k) => killerPortraitPath(root, k.slug)))).toEqual([]));
+  it('maps', () => expect(missing(cat.maps.map((m) => mapImagePath(root, m.slug)))).toEqual([]));
   it('power icons', () => expect(missing(cat.killers.map((k) => powerIconPath(root, k.slug)))).toEqual([]));
 });

@@ -2,7 +2,7 @@
   "name": "balancing-sheet-generator",
   "version": "0.1.0",
   "private": true,
-  "description": "Generates Dead by Daylight balancing sheets (perks, add-ons, items, builds) as PNGs",
+  "description": "Generates Dead by Daylight balancing sheets (perks, add-ons, items, builds, killer/map) as PNGs",
   "type": "module",
   "bin": {
     "dbd-sheet": "dist/cli.js"

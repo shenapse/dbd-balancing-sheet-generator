@@ -65,6 +65,14 @@ export interface Offering {
   side: Side;
 }
 
+/** A map (e.g. "Coal Tower 1"); its art is images/maps/<slug>.webp. */
+export interface GameMap {
+  slug: string;
+  name: string;
+  /** aliases + abbreviations from aliases/maps.json */
+  aliases: string[];
+}
+
 /** All dbd-assets vocabulary the generators need; arrays are in data-file order. */
 export interface Catalog {
   root: string;
@@ -78,6 +86,7 @@ export interface Catalog {
   itemAddons: ItemAddon[];
   itemAddonsByItem: Map<string, ItemAddon[]>;
   offerings: Offering[];
+  maps: GameMap[];
   killersBySlug: Map<string, Killer>;
   itemsBySlug: Map<string, Item>;
 }
@@ -177,6 +186,12 @@ export function loadCatalog(root: string): Catalog {
     side: r.side,
   }));
 
+  const mapAliases = ali('maps');
+  const maps: GameMap[] = Object.entries(ent('maps')).map(([slug, r]) => {
+    const a = aliasesOf(mapAliases, slug);
+    return { slug, name: r.name, aliases: [...a.aliases, ...a.abbreviations] };
+  });
+
   const catalog: Catalog = {
     root: key,
     killers,
@@ -189,6 +204,7 @@ export function loadCatalog(root: string): Catalog {
     itemAddons,
     itemAddonsByItem,
     offerings,
+    maps,
     killersBySlug: new Map(killers.map((k) => [k.slug, k])),
     itemsBySlug: new Map(items.map((i) => [i.slug, i])),
   };

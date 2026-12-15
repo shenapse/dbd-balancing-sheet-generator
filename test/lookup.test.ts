@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SheetError } from '../src/errors.js';
 import {
-  NameIndex, findItem, findItemAddon, findItemVariant, findKiller, findOffering, findPerk,
+  NameIndex, findItem, findItemAddon, findItemVariant, findKiller, findMap, findOffering, findPerk,
   findPerkAnySide, findPowerAddon,
 } from '../src/match/lookup.js';
 import { normalize } from '../src/match/normalize.js';
@@ -37,6 +37,14 @@ describe('lookup', () => {
     expect(findItem(cat, 'Flashlight')?.slug).toBe('flashlight');
     expect(findItemVariant(cat, 'Sport Flashlight')?.slug).toBe('flashlight/sport-flashlight');
     expect(findItemAddon(cat, 'flashlight', 'Battery')?.slug).toBe('flashlight/battery');
+  });
+  it('maps by name, alias and abbreviation', () => {
+    expect(findMap(cat, 'Coal Tower 1')?.slug).toBe('coal-tower-1');
+    expect(findMap(cat, 'ct2')?.slug).toBe('coal-tower-2');
+    expect(findMap(cat, 'RPD')?.slug).toBe('raccoon-city-police-station');
+    expect(findMap(cat, 'Lery')?.slug).toBe('treatment-theatre');
+    expect(findMap(cat, 'wreckers yard')?.slug).toBe('wrecker-s-yard');
+    expect(findMap(cat, 'nowhere')).toBeUndefined();
   });
   it('offering side fallback', () => {
     const o = cat.offerings.find((x) => x.side === 'survivor')!;

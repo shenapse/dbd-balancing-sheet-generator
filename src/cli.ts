@@ -17,6 +17,7 @@ Commands:
   addons  <allowlist.yaml...>   power add-on sheets
   items   <allowlist.yaml...>   item / item add-on sheets
   builds  <builds.yaml...>      build sheets
+  maps    <pairs.yaml...>       killer + map sheets
   inspect <sheet.png...>        print the data embedded in sheets (JSON)
   version                       print tool version and dbd-assets ref
 
@@ -25,7 +26,8 @@ Options:
   --columns <n>           icon columns (perks and addons only)
   --rules <file>          rules file (builds)
   --universes-dir <dir>   universe files directory
-  --icons-only            render icons only
+  --icons-only            render icons only (not maps)
+  --transparent           transparent killer background (maps only)
   --json                  print a JSON summary on stdout
   --strict                exit 1 if violations are found
   -h, --help              show this help
@@ -38,7 +40,7 @@ Environment:
   SOURCE_DATE_EPOCH date printed on sheets, in Unix seconds (default: now)
 `;
 
-const COMMANDS = ['perks', 'addons', 'items', 'builds'] as const;
+const COMMANDS = ['perks', 'addons', 'items', 'builds', 'maps'] as const;
 
 /** Git commit the image was built from (BSG_REVISION), or null outside a release build. */
 function toolRevision(): string | null {
@@ -67,6 +69,7 @@ export function parseCommandOptions(argv: string[]): { opts: CommandOptions; hel
         rules: { type: 'string' },
         'universes-dir': { type: 'string' },
         'icons-only': { type: 'boolean', default: false },
+        transparent: { type: 'boolean', default: false },
         json: { type: 'boolean', default: false },
         strict: { type: 'boolean', default: false },
         help: { type: 'boolean', short: 'h', default: false },
@@ -84,6 +87,7 @@ export function parseCommandOptions(argv: string[]): { opts: CommandOptions; hel
     files: positionals,
     out: values.out ?? './output',
     iconsOnly: values['icons-only'] ?? false,
+    ...(values.transparent ? { transparent: true } : {}),
     json: values.json ?? false,
     strict: values.strict ?? false,
     ...(columns !== undefined ? { columns } : {}),
@@ -123,8 +127,11 @@ async function main(argv: string[]): Promise<number> {
     process.stdout.write(USAGE);
     return 0;
   }
-  if (opts.columns !== undefined && (cmd === 'items' || cmd === 'builds')) {
+  if (opts.columns !== undefined && (cmd === 'items' || cmd === 'builds' || cmd === 'maps')) {
     throw new SheetError(`--columns is not supported by "${cmd}" (perks and addons only).`);
+  }
+  if (opts.transparent && cmd !== 'maps') {
+    throw new SheetError(`--transparent is not supported by "${cmd}" (maps only).`);
   }
   const assetsRoot = resolveAssetsRoot();
   const assetsRef = readAssetsRef(assetsRoot);
